@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Flowgorithm Chromagram — Guida Interattiva ai Comandi</title>
+  <title>Flowgorithm Chromagram — Guida Interattiva &amp; Studio AI</title>
   <style>
     :root {
-      /* Palette fedele alle schermate di Flowgorithm */
+      /* Palette predefinita (Modalità Scura — invariata rispetto a Flowgorithm Guide) */
       --bg-workspace: #232645;
       --bg-canvas: #2b2f57;
       --bg-panel: #272b4f;
@@ -14,6 +14,11 @@
       --bg-card: #333866;
       --bg-card-hover: #3c4278;
       --bg-modal: #292d54;
+      --bg-intro: rgba(35, 38, 69, 0.85);
+      --bg-tag: rgba(35, 38, 69, 0.75);
+      --bg-producer: linear-gradient(145deg, #272b50, #1b1e38);
+      --hover-overlay: rgba(255, 255, 255, 0.05);
+      --grid-line: rgba(207, 212, 240, 0.04);
 
       --border-strong: #cfd4f0;
       --border-soft: rgba(207, 212, 240, 0.24);
@@ -27,9 +32,86 @@
       --green-dark: #1d4b2c;
       --gray-neutral: #b4b7ba;
 
+      --text-heading: #ffffff;
       --text-main: #f4f6ff;
       --text-soft: #c8cef0;
       --text-dim: #9aa3d1;
+      --code-text: #eef1ff;
+
+      --active-nav-bg: #364c78;
+      --active-nav-border: #7cc5f8;
+      --active-nav-text: #ffffff;
+
+      /* Palette SVG del generatore flowchart (Chromagram) */
+      --fc-bg: #2b2f57;
+      --fc-grid: rgba(207, 212, 240, 0.06);
+      --fc-arrow: #cfd4f0;
+      --fc-label: #e4e8ff;
+      --fc-purple-fill: #4d3770;
+      --fc-purple-stroke: #df7aef;
+      --fc-purple-text: #f7d6ff;
+      --fc-cyan-fill: #364c78;
+      --fc-cyan-stroke: #7cc5f8;
+      --fc-cyan-text: #d6eeff;
+      --fc-term-fill: #363b6b;
+      --fc-term-stroke: #cfd4f0;
+      --fc-term-text: #ffffff;
+      --fc-true-label: #66d490;
+      --fc-false-label: #ff9cb5;
+    }
+
+    /* Palette Modalità Chiara */
+    [data-theme-mode="light"] {
+      --bg-workspace: #e8ecf5;
+      --bg-canvas: #f5f7fc;
+      --bg-panel: #edf0f8;
+      --bg-titlebar: #dfe4f2;
+      --bg-card: #ffffff;
+      --bg-card-hover: #eef3ff;
+      --bg-modal: #ffffff;
+      --bg-intro: rgba(255, 255, 255, 0.94);
+      --bg-tag: #e6ebf7;
+      --bg-producer: linear-gradient(145deg, #ffffff, #e6ebf7);
+      --hover-overlay: rgba(35, 38, 69, 0.06);
+      --grid-line: rgba(61, 65, 110, 0.06);
+
+      --border-strong: #8d97bd;
+      --border-soft: rgba(61, 65, 110, 0.22);
+
+      --purple-stroke: #9b35ad;
+      --purple-fill: #f4e4f8;
+      --cyan-stroke: #1b76b8;
+      --cyan-fill: #dceeff;
+      --green-run: #1e9e52;
+      --green-dark: #145c31;
+      --gray-neutral: #7d838c;
+
+      --text-heading: #191d3a;
+      --text-main: #232747;
+      --text-soft: #434a73;
+      --text-dim: #666f9c;
+      --code-text: #1e2342;
+
+      --active-nav-bg: #2f5c8f;
+      --active-nav-border: #1b76b8;
+      --active-nav-text: #ffffff;
+
+      /* Palette SVG del generatore flowchart (chiara) */
+      --fc-bg: #f7f9fe;
+      --fc-grid: rgba(61, 65, 110, 0.07);
+      --fc-arrow: #414970;
+      --fc-label: #1c2142;
+      --fc-purple-fill: #f4e4f8;
+      --fc-purple-stroke: #9b35ad;
+      --fc-purple-text: #3d1245;
+      --fc-cyan-fill: #dceeff;
+      --fc-cyan-stroke: #1b76b8;
+      --fc-cyan-text: #0f3654;
+      --fc-term-fill: #e3e7f4;
+      --fc-term-stroke: #5b6691;
+      --fc-term-text: #191d3a;
+      --fc-true-label: #167a3f;
+      --fc-false-label: #b82e52;
     }
 
     * {
@@ -44,6 +126,7 @@
       color: var(--text-main);
       min-height: 100vh;
       line-height: 1.5;
+      transition: background-color 0.2s ease, color 0.2s ease;
     }
 
     /* Barra superiore stile finestra applicativa Flowgorithm */
@@ -58,7 +141,8 @@
       position: sticky;
       top: 0;
       z-index: 100;
-      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.3);
+      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.22);
+      transition: background-color 0.2s ease, border-color 0.2s ease;
     }
 
     /* LOGO 1: Logo del Programma / Gioco */
@@ -72,7 +156,7 @@
       width: 48px;
       height: 48px;
       flex-shrink: 0;
-      filter: drop-shadow(0 3px 8px rgba(0, 0, 0, 0.35));
+      filter: drop-shadow(0 3px 8px rgba(0, 0, 0, 0.3));
     }
 
     .game-logo-wordmark {
@@ -92,7 +176,7 @@
       font-size: 1.22rem;
       font-weight: 800;
       letter-spacing: 0.03em;
-      color: #ffffff;
+      color: var(--text-heading);
       text-transform: uppercase;
     }
 
@@ -111,6 +195,77 @@
     .game-logo-sub {
       font-size: 0.78rem;
       color: var(--text-soft);
+    }
+
+    /* Controlli a destra nella barra superiore */
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      flex-shrink: 0;
+    }
+
+    /* Tasto Generatore Flowchart */
+    .generator-open-btn {
+      appearance: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.48rem;
+      background: linear-gradient(135deg, #364c78, #4d3770);
+      color: #ffffff;
+      border: 1px solid var(--green-run);
+      padding: 0.38rem 0.9rem;
+      border-radius: 4px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 2px 10px rgba(102, 212, 144, 0.18);
+      transition: filter 0.16s ease, transform 0.12s ease, box-shadow 0.16s ease;
+    }
+
+    .generator-open-btn:hover,
+    .generator-open-btn:focus-visible {
+      filter: brightness(1.12);
+      box-shadow: 0 4px 14px rgba(102, 212, 144, 0.32);
+      outline: none;
+    }
+
+    .generator-open-btn:active {
+      transform: scale(0.98);
+    }
+
+    /* Tasto cambio tema Chiaro / Scuro */
+    .theme-toggle-btn {
+      appearance: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.48rem;
+      background-color: var(--bg-workspace);
+      color: var(--text-main);
+      border: 1px solid var(--border-strong);
+      padding: 0.38rem 0.85rem;
+      border-radius: 4px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color 0.16s ease, border-color 0.16s ease, transform 0.12s ease;
+    }
+
+    .theme-toggle-btn:hover,
+    .theme-toggle-btn:focus-visible {
+      background-color: var(--bg-card-hover);
+      border-color: var(--cyan-stroke);
+      outline: none;
+    }
+
+    .theme-toggle-btn:active {
+      transform: scale(0.98);
+    }
+
+    .theme-toggle-icon {
+      width: 15px;
+      height: 15px;
+      flex-shrink: 0;
     }
 
     .app-status-pill {
@@ -151,6 +306,7 @@
       top: 72px;
       height: calc(100vh - 72px);
       overflow-y: auto;
+      transition: background-color 0.2s ease, border-color 0.2s ease;
     }
 
     .sidebar-box-title {
@@ -176,7 +332,7 @@
       color: var(--text-main);
       font-size: 0.88rem;
       outline: none;
-      transition: border-color 0.2s ease;
+      transition: border-color 0.2s ease, background-color 0.2s ease;
     }
 
     .search-input::placeholder {
@@ -213,14 +369,14 @@
     }
 
     .nav-item:hover {
-      background-color: rgba(255, 255, 255, 0.05);
-      color: #ffffff;
+      background-color: var(--hover-overlay);
+      color: var(--text-heading);
     }
 
     .nav-item.active {
-      background-color: var(--cyan-fill);
-      border-color: var(--cyan-stroke);
-      color: #ffffff;
+      background-color: var(--active-nav-bg);
+      border-color: var(--active-nav-border);
+      color: var(--active-nav-text);
     }
 
     .nav-count {
@@ -233,7 +389,8 @@
     }
 
     .nav-item.active .nav-count {
-      border-color: var(--cyan-stroke);
+      background-color: rgba(20, 24, 48, 0.45);
+      border-color: rgba(255, 255, 255, 0.45);
       color: #ffffff;
     }
 
@@ -264,19 +421,37 @@
       flex-shrink: 0;
     }
 
+    .sidebar-doc-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      margin-top: 0.35rem;
+      padding-top: 0.5rem;
+      border-top: 1px dashed var(--border-soft);
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--cyan-stroke);
+      text-decoration: none;
+    }
+
+    .sidebar-doc-link:hover {
+      text-decoration: underline;
+    }
+
     /* Area principale con sfondo a griglia da area di disegno */
     .canvas-area {
       background-color: var(--bg-canvas);
       background-image:
-        linear-gradient(to right, rgba(207, 212, 240, 0.04) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(207, 212, 240, 0.04) 1px, transparent 1px);
+        linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
       background-size: 28px 28px;
       padding: 1.75rem 2rem 3.5rem;
+      transition: background-color 0.2s ease;
     }
 
     /* Banner superiore con istruzioni + LOGO 2 (Produttore) */
     .canvas-intro {
-      background-color: rgba(35, 38, 69, 0.85);
+      background-color: var(--bg-intro);
       border: 1px solid var(--border-soft);
       border-left: 4px solid var(--cyan-stroke);
       border-radius: 8px;
@@ -297,7 +472,7 @@
     }
 
     .canvas-intro strong {
-      color: #ffffff;
+      color: var(--text-heading);
     }
 
     /* LOGO 2: Logo del Produttore (Vertex Systems) */
@@ -305,11 +480,11 @@
       display: inline-flex;
       align-items: center;
       gap: 0.8rem;
-      background: linear-gradient(145deg, #272b50, #1b1e38);
+      background: var(--bg-producer);
       border: 1px solid rgba(124, 197, 248, 0.45);
       border-radius: 8px;
       padding: 0.55rem 1rem;
-      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.3);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.18);
       flex-shrink: 0;
     }
 
@@ -337,7 +512,7 @@
       font-size: 0.98rem;
       font-weight: 800;
       letter-spacing: 0.08em;
-      color: #ffffff;
+      color: var(--text-heading);
       text-transform: uppercase;
     }
 
@@ -368,7 +543,7 @@
     .group-bar h2 {
       font-size: 1.02rem;
       font-weight: 700;
-      color: #ffffff;
+      color: var(--text-heading);
       background-color: var(--bg-titlebar);
       border: 1px solid var(--border-strong);
       padding: 0.35rem 0.85rem;
@@ -452,14 +627,14 @@
       justify-content: space-between;
       gap: 0.5rem;
       padding-bottom: 0.45rem;
-      border-bottom: 1px dashed rgba(207, 212, 240, 0.16);
+      border-bottom: 1px dashed var(--border-soft);
     }
 
     .tool-tag {
       font-size: 0.72rem;
       font-weight: 600;
       color: var(--text-soft);
-      background-color: rgba(35, 38, 69, 0.75);
+      background-color: var(--bg-tag);
       padding: 0.18rem 0.52rem;
       border-radius: 4px;
     }
@@ -467,7 +642,7 @@
     .tool-title {
       font-size: 1.06rem;
       font-weight: 700;
-      color: #ffffff;
+      color: var(--text-heading);
     }
 
     .tool-preview {
@@ -496,7 +671,7 @@
       display: none;
       text-align: center;
       padding: 2.5rem 1rem;
-      background-color: rgba(35, 38, 69, 0.75);
+      background-color: var(--bg-tag);
       border: 1px dashed var(--border-soft);
       border-radius: 8px;
       color: var(--text-soft);
@@ -510,12 +685,12 @@
     .dialog-overlay {
       position: fixed;
       inset: 0;
-      background-color: rgba(15, 17, 36, 0.78);
+      background-color: rgba(15, 17, 36, 0.76);
       backdrop-filter: blur(4px);
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 1.2rem;
+      padding: 1rem;
       z-index: 1000;
       opacity: 0;
       visibility: hidden;
@@ -535,9 +710,19 @@
       max-width: 720px;
       max-height: 90vh;
       overflow-y: auto;
-      box-shadow: 0 22px 55px rgba(0, 0, 0, 0.6);
+      box-shadow: 0 22px 55px rgba(0, 0, 0, 0.45);
       transform: scale(0.97);
       transition: transform 0.2s ease;
+    }
+
+    /* Studio AI Generatore Modale Spaziosa */
+    .dialog-box.generator-box {
+      max-width: 1280px;
+      height: 92vh;
+      max-height: 92vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
     }
 
     .dialog-overlay.open .dialog-box {
@@ -547,28 +732,51 @@
     .dialog-header {
       background-color: var(--bg-titlebar);
       border-bottom: 1px solid var(--border-strong);
-      padding: 0.75rem 1.15rem;
+      padding: 0.7rem 1.15rem;
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 0.75rem;
+      flex-shrink: 0;
       position: sticky;
       top: 0;
-      z-index: 2;
+      z-index: 3;
     }
 
     .dialog-header-title {
       font-size: 0.92rem;
       font-weight: 700;
-      color: #ffffff;
+      color: var(--text-heading);
       display: flex;
       align-items: center;
       gap: 0.55rem;
     }
 
+    .dialog-header-controls {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .dialog-theme-select {
+      background-color: var(--bg-workspace);
+      color: var(--text-main);
+      border: 1px solid var(--border-soft);
+      border-radius: 4px;
+      padding: 0.28rem 0.55rem;
+      font-size: 0.76rem;
+      font-weight: 600;
+      outline: none;
+    }
+
+    .dialog-theme-select:focus {
+      border-color: var(--cyan-stroke);
+    }
+
     .dialog-close-x {
       background: transparent;
       border: 1px solid transparent;
-      color: #ffffff;
+      color: var(--text-heading);
       font-size: 1.35rem;
       width: 30px;
       height: 30px;
@@ -579,7 +787,7 @@
     }
 
     .dialog-close-x:hover {
-      background-color: rgba(233, 78, 119, 0.3);
+      background-color: rgba(233, 78, 119, 0.25);
       border-color: #e94e77;
     }
 
@@ -633,7 +841,7 @@
     .dialog-right-panel h3 {
       font-size: 1.38rem;
       font-weight: 800;
-      color: #ffffff;
+      color: var(--text-heading);
       margin-bottom: 0.65rem;
     }
 
@@ -684,32 +892,631 @@
       padding: 0.75rem 0.9rem;
       font-family: Consolas, "Courier New", monospace;
       font-size: 0.86rem;
-      color: #eef1ff;
+      color: var(--code-text);
       white-space: pre-wrap;
     }
 
     .dialog-footer {
       background-color: var(--bg-workspace);
       border-top: 1px solid var(--border-soft);
-      padding: 0.8rem 1.4rem;
+      padding: 0.65rem 1.2rem;
       display: flex;
       justify-content: flex-end;
+      align-items: center;
+      gap: 0.6rem;
+      flex-shrink: 0;
     }
 
     .dialog-ok-btn {
       background-color: var(--bg-titlebar);
-      color: #ffffff;
+      color: var(--text-heading);
       border: 1px solid var(--border-strong);
-      padding: 0.48rem 1.4rem;
+      padding: 0.44rem 1.25rem;
       border-radius: 4px;
-      font-size: 0.88rem;
+      font-size: 0.85rem;
       font-weight: 600;
       cursor: pointer;
     }
 
     .dialog-ok-btn:hover {
-      background-color: var(--cyan-fill);
+      background-color: var(--active-nav-bg);
+      border-color: var(--active-nav-border);
+      color: #ffffff;
+    }
+
+    /* =========================================================================
+       STILI INTERNI STUDIO AI GENERATORE & SIMULATORE (IN STILE CHROMAGRAM)
+       ========================================================================= */
+    .gen-body {
+      padding: 0.95rem 1.15rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      flex: 1;
+      min-height: 0;
+      overflow: hidden;
+    }
+
+    .gen-input-bar {
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+      flex-shrink: 0;
+    }
+
+    .gen-input-row {
+      display: flex;
+      gap: 0.65rem;
+      align-items: stretch;
+    }
+
+    .gen-textarea {
+      flex: 1;
+      min-height: 62px;
+      max-height: 110px;
+      resize: vertical;
+      background-color: var(--bg-workspace);
+      border: 1px solid var(--border-soft);
+      border-radius: 6px;
+      padding: 0.58rem 0.8rem;
+      color: var(--text-main);
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      font-size: 0.9rem;
+      line-height: 1.4;
+      outline: none;
+      transition: border-color 0.2s ease;
+    }
+
+    .gen-textarea::placeholder {
+      color: var(--text-dim);
+    }
+
+    .gen-textarea:focus {
       border-color: var(--cyan-stroke);
+    }
+
+    .gen-action-col {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .gen-run-btn {
+      appearance: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      background-color: var(--green-run);
+      color: #0e2e19;
+      border: 1px solid var(--green-dark);
+      padding: 0.5rem 1.1rem;
+      border-radius: 5px;
+      font-size: 0.84rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: filter 0.15s ease, transform 0.12s ease;
+      white-space: nowrap;
+    }
+
+    .gen-run-btn:hover:not(:disabled) {
+      filter: brightness(1.06);
+    }
+
+    .gen-run-btn:active:not(:disabled) {
+      transform: scale(0.98);
+    }
+
+    .gen-run-btn:disabled {
+      opacity: 0.65;
+      cursor: wait;
+    }
+
+    .gen-sec-btn {
+      appearance: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.35rem;
+      background-color: var(--bg-workspace);
+      color: var(--text-main);
+      border: 1px solid var(--border-soft);
+      padding: 0.42rem 0.8rem;
+      border-radius: 5px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .gen-sec-btn:hover:not(:disabled) {
+      border-color: var(--cyan-stroke);
+      background-color: var(--bg-card-hover);
+    }
+
+    .gen-sec-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .gen-examples {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.38rem;
+    }
+
+    .gen-examples-label {
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-dim);
+      margin-right: 0.15rem;
+    }
+
+    .gen-chip {
+      appearance: none;
+      background-color: var(--bg-workspace);
+      border: 1px solid var(--border-soft);
+      color: var(--text-soft);
+      padding: 0.2rem 0.56rem;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .gen-chip:hover {
+      border-color: var(--cyan-stroke);
+      color: var(--text-heading);
+      background-color: var(--bg-card-hover);
+    }
+
+    .gen-status-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.6rem;
+      background-color: var(--bg-workspace);
+      border: 1px solid var(--border-soft);
+      border-left: 3px solid var(--green-run);
+      border-radius: 5px;
+      padding: 0.4rem 0.75rem;
+      font-size: 0.78rem;
+      color: var(--text-soft);
+      flex-shrink: 0;
+    }
+
+    .gen-status-strip strong {
+      color: var(--text-heading);
+    }
+
+    .engine-badge {
+      font-size: 0.68rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 0.14rem 0.5rem;
+      border-radius: 4px;
+      border: 1px solid var(--cyan-stroke);
+      background-color: var(--cyan-fill);
+      color: var(--text-heading);
+      white-space: nowrap;
+    }
+
+    .engine-badge.ai-mode {
+      border-color: var(--purple-stroke);
+      background-color: var(--purple-fill);
+    }
+
+    /* Griglia principale dello Studio: Canvas SVG a sinistra + Pannello Tab a destra */
+    .gen-workspace-grid {
+      display: grid;
+      grid-template-columns: 1fr 370px;
+      gap: 0.85rem;
+      flex: 1;
+      min-height: 0;
+    }
+
+    /* Colonna Canvas SVG */
+    .gen-canvas-col {
+      display: flex;
+      flex-direction: column;
+      border: 1px solid var(--border-soft);
+      border-radius: 6px;
+      overflow: hidden;
+      background-color: var(--fc-bg);
+      min-height: 0;
+    }
+
+    .gen-canvas-toolbar {
+      background-color: var(--bg-titlebar);
+      border-bottom: 1px solid var(--border-soft);
+      padding: 0.4rem 0.7rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      flex-shrink: 0;
+    }
+
+    .gen-zoom-group {
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .zoom-btn {
+      appearance: none;
+      background-color: var(--bg-workspace);
+      color: var(--text-main);
+      border: 1px solid var(--border-soft);
+      border-radius: 4px;
+      padding: 0.2rem 0.55rem;
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .zoom-btn:hover {
+      border-color: var(--cyan-stroke);
+      background-color: var(--bg-card-hover);
+    }
+
+    .zoom-readout {
+      font-family: Consolas, monospace;
+      font-size: 0.75rem;
+      color: var(--text-soft);
+      min-width: 42px;
+      text-align: center;
+    }
+
+    .canvas-hint {
+      font-size: 0.7rem;
+      color: var(--text-dim);
+    }
+
+    .gen-stage-viewport {
+      flex: 1;
+      position: relative;
+      overflow: hidden;
+      background-color: var(--fc-bg);
+      background-image:
+        linear-gradient(to right, var(--fc-grid) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--fc-grid) 1px, transparent 1px);
+      background-size: 24px 24px;
+      cursor: grab;
+      user-select: none;
+      min-height: 260px;
+    }
+
+    .gen-stage-viewport.grabbing {
+      cursor: grabbing;
+    }
+
+    #studioSvg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    /* Evidenziazione blocco in esecuzione */
+    @keyframes activePulse {
+      0%, 100% { filter: drop-shadow(0 0 6px #66d490); }
+      50% { filter: drop-shadow(0 0 14px #f9d423); }
+    }
+
+    .sim-active-node > rect,
+    .sim-active-node > polygon {
+      stroke: #f9d423 !important;
+      stroke-width: 3.5px !important;
+      animation: activePulse 1.1s ease-in-out infinite;
+    }
+
+    /* Colonna Pannello Laterale a 3 Tab */
+    .gen-side-panel {
+      display: flex;
+      flex-direction: column;
+      background-color: var(--bg-workspace);
+      border: 1px solid var(--border-soft);
+      border-radius: 6px;
+      overflow: hidden;
+      min-height: 0;
+    }
+
+    .side-tabs-bar {
+      display: flex;
+      background-color: var(--bg-titlebar);
+      border-bottom: 1px solid var(--border-soft);
+      flex-shrink: 0;
+    }
+
+    .side-tab-btn {
+      flex: 1;
+      appearance: none;
+      background: transparent;
+      border: none;
+      border-bottom: 2.5px solid transparent;
+      color: var(--text-soft);
+      padding: 0.52rem 0.4rem;
+      font-size: 0.77rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .side-tab-btn:hover {
+      color: var(--text-heading);
+      background-color: var(--hover-overlay);
+    }
+
+    .side-tab-btn.active {
+      color: var(--text-heading);
+      border-bottom-color: var(--cyan-stroke);
+      background-color: var(--bg-workspace);
+    }
+
+    .side-tab-pane {
+      display: none;
+      flex: 1;
+      flex-direction: column;
+      gap: 0.65rem;
+      padding: 0.75rem;
+      min-height: 0;
+      overflow-y: auto;
+    }
+
+    .side-tab-pane.active {
+      display: flex;
+    }
+
+    /* Controlli Simulatore stile Flowgorithm */
+    .sim-toolbar {
+      display: flex;
+      gap: 0.4rem;
+      flex-wrap: wrap;
+      flex-shrink: 0;
+    }
+
+    .sim-btn-run {
+      flex: 1;
+      background-color: var(--green-run);
+      color: #0e2e19;
+      border: 1px solid var(--green-dark);
+      border-radius: 4px;
+      padding: 0.38rem 0.55rem;
+      font-size: 0.77rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .sim-btn-step {
+      flex: 1;
+      background-color: var(--cyan-fill);
+      color: var(--text-heading);
+      border: 1px solid var(--cyan-stroke);
+      border-radius: 4px;
+      padding: 0.38rem 0.55rem;
+      font-size: 0.77rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .sim-btn-next {
+      flex: 1;
+      background-color: #f4a236;
+      color: #1f1404;
+      border: 1px solid #b86c08;
+      border-radius: 4px;
+      padding: 0.38rem 0.55rem;
+      font-size: 0.77rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: none;
+    }
+
+    .sim-btn-next.visible {
+      display: inline-block;
+    }
+
+    .sim-btn-stop {
+      background-color: var(--bg-card);
+      color: var(--text-main);
+      border: 1px solid var(--border-soft);
+      border-radius: 4px;
+      padding: 0.38rem 0.65rem;
+      font-size: 0.77rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .sim-btn-stop:hover {
+      border-color: #e94e77;
+    }
+
+    /* Variable Watch Table */
+    .watch-box {
+      border: 1px solid var(--border-soft);
+      border-radius: 5px;
+      overflow: hidden;
+      flex-shrink: 0;
+      max-height: 145px;
+      overflow-y: auto;
+      background-color: var(--bg-canvas);
+    }
+
+    .watch-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.74rem;
+    }
+
+    .watch-table th {
+      background-color: var(--bg-titlebar);
+      color: var(--text-heading);
+      text-align: left;
+      padding: 0.32rem 0.5rem;
+      font-weight: 700;
+      position: sticky;
+      top: 0;
+    }
+
+    .watch-table td {
+      padding: 0.3rem 0.5rem;
+      border-top: 1px solid var(--border-soft);
+      color: var(--text-main);
+      font-family: Consolas, monospace;
+    }
+
+    .watch-type-pill {
+      font-family: "Segoe UI", sans-serif;
+      font-size: 0.65rem;
+      font-weight: 700;
+      padding: 0.08rem 0.36rem;
+      border-radius: 3px;
+      background-color: var(--purple-fill);
+      border: 1px solid var(--purple-stroke);
+      color: var(--text-heading);
+    }
+
+    /* Console Output & Input */
+    .console-box {
+      flex: 1;
+      min-height: 130px;
+      background-color: var(--bg-canvas);
+      border: 1px solid var(--border-soft);
+      border-radius: 5px;
+      padding: 0.55rem;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+      font-size: 0.78rem;
+    }
+
+    .console-bubble-out {
+      align-self: flex-start;
+      max-width: 90%;
+      background-color: var(--cyan-fill);
+      border: 1px solid var(--cyan-stroke);
+      color: var(--text-heading);
+      padding: 0.3rem 0.6rem;
+      border-radius: 8px 8px 8px 2px;
+      word-break: break-word;
+    }
+
+    .console-bubble-in {
+      align-self: flex-end;
+      max-width: 90%;
+      background-color: var(--purple-fill);
+      border: 1px solid var(--purple-stroke);
+      color: var(--text-heading);
+      padding: 0.3rem 0.6rem;
+      border-radius: 8px 8px 2px 8px;
+      font-weight: 700;
+      word-break: break-word;
+    }
+
+    .console-sys {
+      text-align: center;
+      font-size: 0.7rem;
+      color: var(--text-dim);
+      padding: 0.15rem 0;
+    }
+
+    .console-err {
+      background-color: rgba(233, 78, 119, 0.18);
+      border: 1px solid #e94e77;
+      color: #ff9cb5;
+      padding: 0.35rem 0.55rem;
+      border-radius: 5px;
+      font-size: 0.74rem;
+    }
+
+    .console-input-form {
+      display: none;
+      gap: 0.4rem;
+      flex-shrink: 0;
+    }
+
+    .console-input-form.visible {
+      display: flex;
+    }
+
+    .console-input-field {
+      flex: 1;
+      background-color: var(--bg-canvas);
+      border: 1px solid var(--cyan-stroke);
+      border-radius: 4px;
+      padding: 0.38rem 0.55rem;
+      color: var(--text-main);
+      font-size: 0.8rem;
+      outline: none;
+    }
+
+    .console-input-send {
+      background-color: var(--cyan-fill);
+      color: var(--text-heading);
+      border: 1px solid var(--cyan-stroke);
+      border-radius: 4px;
+      padding: 0.38rem 0.7rem;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* Pseudocodice & Esporta */
+    .gen-pseudo-code {
+      flex: 1;
+      font-family: Consolas, "Courier New", monospace;
+      font-size: 0.78rem;
+      line-height: 1.5;
+      color: var(--code-text);
+      white-space: pre-wrap;
+      overflow-y: auto;
+      background-color: var(--bg-canvas);
+      border: 1px solid var(--border-soft);
+      border-left: 3px solid var(--purple-stroke);
+      border-radius: 4px;
+      padding: 0.65rem 0.75rem;
+    }
+
+    .export-card {
+      background-color: var(--bg-canvas);
+      border: 1px solid var(--border-soft);
+      border-radius: 6px;
+      padding: 0.75rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+
+    .export-card h4 {
+      font-size: 0.84rem;
+      color: var(--text-heading);
+    }
+
+    .export-card p {
+      font-size: 0.75rem;
+      color: var(--text-soft);
+      line-height: 1.4;
+    }
+
+    @media (max-width: 980px) {
+      .gen-workspace-grid {
+        grid-template-columns: 1fr;
+        overflow-y: auto;
+      }
+      .gen-canvas-col {
+        min-height: 320px;
+      }
+      .gen-side-panel {
+        min-height: 300px;
+      }
     }
 
     @media (max-width: 860px) {
@@ -739,6 +1546,26 @@
       }
     }
 
+    @media (max-width: 720px) {
+      .app-topbar {
+        flex-wrap: wrap;
+      }
+
+      .topbar-actions {
+        width: 100%;
+        justify-content: flex-start;
+        flex-wrap: wrap;
+      }
+
+      .gen-input-row {
+        flex-direction: column;
+      }
+
+      .gen-action-col {
+        flex-direction: row;
+      }
+    }
+
     @media (max-width: 620px) {
       .dialog-grid {
         grid-template-columns: 1fr;
@@ -751,7 +1578,7 @@
   </style>
 </head>
 <body>
-  <!-- Barra superiore con LOGO DEL PROGRAMMA / GIOCO -->
+  <!-- Barra superiore con LOGO DEL PROGRAMMA / GIOCO, Generatore Flowchart e Tasto Modalità Chiara/Scura -->
   <header class="app-topbar">
     <div class="game-logo-wrapper" title="Logo del Programma: Flowgorithm Chromagram">
       <svg class="game-logo-emblem" viewBox="0 0 64 64" aria-label="Logo Flowgorithm Chromagram">
@@ -781,14 +1608,56 @@
       </div>
     </div>
 
-    <div class="app-status-pill">
-      <span class="status-led"></span>
-      <span>16 funzioni disponibili</span>
+    <div class="topbar-actions">
+      <button
+        type="button"
+        class="generator-open-btn"
+        id="openGeneratorBtn"
+        aria-label="Apri lo Studio AI Generatore di Flowchart e Simulatore"
+        title="Descrivi un problema in italiano, genera il flowchart e simulalo"
+      >
+        <svg class="theme-toggle-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="8" y="2" width="8" height="4" rx="1"></rect>
+          <polygon points="12,9 18,13 12,17 6,13"></polygon>
+          <rect x="2" y="18" width="7" height="4" rx="1"></rect>
+          <rect x="15" y="18" width="7" height="4" rx="1"></rect>
+          <line x1="12" y1="6" x2="12" y2="9"></line>
+          <path d="M6 13H5v5"></path>
+          <path d="M18 13h1v5"></path>
+        </svg>
+        <span>Genera Flowchart</span>
+      </button>
+
+      <button
+        type="button"
+        class="theme-toggle-btn"
+        id="themeToggleBtn"
+        aria-label="Cambia tra modalità chiara e modalità scura"
+        title="Cambia tema (Modalità Chiara / Scura)"
+      >
+        <svg class="theme-toggle-icon" id="themeToggleIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="5"></circle>
+          <line x1="12" y1="1" x2="12" y2="3"></line>
+          <line x1="12" y1="21" x2="12" y2="23"></line>
+          <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+          <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+          <line x1="1" y1="12" x2="3" y2="12"></line>
+          <line x1="21" y1="12" x2="23" y2="12"></line>
+          <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+          <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+        </svg>
+        <span id="themeToggleText">Modalità Chiara</span>
+      </button>
+
+      <div class="app-status-pill">
+        <span class="status-led"></span>
+        <span>15 funzioni disponibili</span>
+      </div>
     </div>
   </header>
 
   <div class="workspace-shell">
-    <!-- Colonna sinistra: Ricerca + Categorie + Legenda -->
+    <!-- Colonna sinistra: Ricerca + Categorie + Legenda + Link Docs -->
     <aside class="sidebar">
       <div>
         <div class="sidebar-box-title">Ricerca Rapida</div>
@@ -808,11 +1677,11 @@
         <nav class="nav-list" aria-label="Categorie di Flowgorithm">
           <button type="button" class="nav-item active" data-category="all">
             <span>Tutte le funzioni</span>
-            <span class="nav-count">16</span>
+            <span class="nav-count">15</span>
           </button>
           <button type="button" class="nav-item" data-category="statement">
             <span>Statement</span>
-            <span class="nav-count">6</span>
+            <span class="nav-count">5</span>
           </button>
           <button type="button" class="nav-item" data-category="misc">
             <span>Clipboard &amp; Terminali</span>
@@ -843,6 +1712,14 @@
           <span class="legend-swatch" style="background:#66d490; border:1px solid #1d4b2c;"></span>
           <span>Comandi di avvio esecuzione</span>
         </div>
+        <a
+          href="http://www.flowgorithm.org/documentation/index.html"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="sidebar-doc-link"
+        >
+          <span>Documentazione ufficiale Flowgorithm &nearr;</span>
+        </a>
       </div>
     </aside>
 
@@ -850,7 +1727,7 @@
     <main class="canvas-area">
       <div class="canvas-intro">
         <p>
-          <strong>Come usare la guida:</strong> ogni pulsante mostra la forma originale di Flowgorithm, il titolo e una sintesi rapida. Premendo su un pulsante si apre la finestra con la spiegazione dettagliata e un esempio d'uso.
+          <strong>Come usare la guida:</strong> ogni pulsante mostra la forma originale di Flowgorithm, il titolo e una sintesi rapida. Premendo su un pulsante si apre la finestra con la spiegazione dettagliata e un esempio d'uso. Usa <strong>Genera Flowchart</strong> in alto per creare, simulare ed esportare diagrammi dal linguaggio naturale.
         </p>
 
         <!-- LOGO 2: Logo del Produttore (Vertex Systems) -->
@@ -866,15 +1743,11 @@
                 <stop offset="100%" stop-color="#7cc5f8"/>
               </linearGradient>
             </defs>
-            <!-- Cornice esagonale tecnica -->
             <polygon points="30,3 54,16 54,44 30,57 6,44 6,16" fill="#181b33" stroke="url(#vertexFrameGrad)" stroke-width="2.2"/>
-            <!-- Griglia di precisione interna -->
             <line x1="14" y1="30" x2="46" y2="30" stroke="#cfd4f0" stroke-opacity="0.18" stroke-width="1"/>
             <line x1="30" y1="12" x2="30" y2="48" stroke="#cfd4f0" stroke-opacity="0.18" stroke-width="1"/>
-            <!-- Geometria V (Vertex) + nodo vertice inferiore -->
             <polyline points="17,18 30,42 43,18" fill="none" stroke="url(#vertexVGrad)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
             <polyline points="23,18 30,31 37,18" fill="none" stroke="#df7aef" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-            <!-- Nodo vertice finale -->
             <polygon points="30,38 35,43 30,48 25,43" fill="#66d490" stroke="#181b33" stroke-width="1.2"/>
           </svg>
           <div class="producer-logo-text">
@@ -893,7 +1766,7 @@
     </main>
   </div>
 
-  <!-- Finestra Modale di approfondimento -->
+  <!-- Finestra Modale di approfondimento (15 Schede Originali) -->
   <div class="dialog-overlay" id="dialogOverlay" role="dialog" aria-modal="true" aria-labelledby="dialogTitle">
     <div class="dialog-box">
       <div class="dialog-header">
@@ -928,507 +1801,2181 @@
     </div>
   </div>
 
-  <script>
-    const itemsData = [
-      // === STATEMENT (6 pulsanti) ===
-      {
-        id: "input",
-        category: "statement",
-        subcategory: "Input / Output",
-        theme: "purple",
-        title: "Input",
-        shortDesc: "Legge un dato inserito dall'utente tramite tastiera e lo salva in una variabile.",
-        detail: "L'istruzione Input interrompe momentaneamente l'esecuzione per chiedere all'utente di digitare un valore nella finestra Console. Il dato inserito viene immediatamente memorizzato all'interno di una variabile già dichiarata in precedenza.",
-        points: [
-          "Richiede che la variabile di destinazione sia stata creata prima con un blocco Declare.",
-          "Il valore digitato dall'utente deve essere compatibile con il tipo della variabile (Integer, Real, String o Boolean).",
-          "In Flowgorithm è rappresentato da un parallelogramma con bordo viola/magenta."
-        ],
-        example: "Declare numero As Integer\nInput numero  // L'utente digita un valore nella Console",
-        svg: `<svg width="110" height="40" viewBox="0 0 110 40">
-                <polygon points="18,4 104,4 92,36 6,36" fill="#503973" stroke="#df7aef" stroke-width="2"/>
-                <text x="55" y="24" text-anchor="middle" fill="#f4b8ff" font-size="13" font-family="Segoe UI, sans-serif">Input</text>
-              </svg>`
-      },
-      {
-        id: "output",
-        category: "statement",
-        subcategory: "Input / Output",
-        theme: "cyan",
-        title: "Output",
-        shortDesc: "Visualizza nella Console il valore di un'espressione, un testo o una variabile.",
-        detail: "L'istruzione Output valuta un'espressione (come una frase racchiusa tra virgolette, il contenuto di una variabile oppure il risultato di un calcolo) e lo stampa nella finestra Console per mostrarlo all'utente.",
-        points: [
-          "Permette di concatenare testi e variabili utilizzando l'operatore & (es. \"Risultato: \" & somma).",
-          "Include l'opzione Newline (attiva per impostazione predefinita) per andare automaticamente a capo dopo la stampa.",
-          "È rappresentato da un parallelogramma con bordo azzurro/ciano."
-        ],
-        example: "Output \"Il risultato è: \" & risultato",
-        svg: `<svg width="110" height="40" viewBox="0 0 110 40">
-                <polygon points="18,4 104,4 92,36 6,36" fill="#364c78" stroke="#7cc5f8" stroke-width="2"/>
-                <text x="55" y="24" text-anchor="middle" fill="#a8dcff" font-size="13" font-family="Segoe UI, sans-serif">Output</text>
-              </svg>`
-      },
-      {
-        id: "declare",
-        category: "statement",
-        subcategory: "Variables",
-        theme: "purple",
-        title: "Declare",
-        shortDesc: "Crea una o più variabili (o array) definendone il nome e il tipo di dato.",
-        detail: "L'istruzione Declare alloca spazio nella memoria del programma per conservare i dati. In Flowgorithm ogni variabile deve essere obbligatoriamente dichiarata prima di poter essere usata in blocchi Input, Assign o Output.",
-        points: [
-          "Supporta quattro tipi di dati fondamentali: Integer (numeri interi), Real (numeri decimali), String (testo) e Boolean (True/False).",
-          "Consente anche di dichiarare vettori (Array) spuntando l'apposita casella e indicando la dimensione.",
-          "È riconoscibile dal rettangolo viola con doppia linea interna superiore e laterale."
-        ],
-        example: "Declare eta As Integer\nDeclare voti[5] As Real",
-        svg: `<svg width="110" height="40" viewBox="0 0 110 40">
-                <rect x="6" y="4" width="98" height="32" fill="#4d3770" stroke="#df7aef" stroke-width="2"/>
-                <line x1="6" y1="11" x2="104" y2="11" stroke="#df7aef" stroke-width="1.5"/>
-                <line x1="15" y1="4" x2="15" y2="36" stroke="#df7aef" stroke-width="1.5"/>
-                <text x="59" y="27" text-anchor="middle" fill="#f4b8ff" font-size="13" font-family="Segoe UI, sans-serif">Declare</text>
-              </svg>`
-      },
-      {
-        id: "assign",
-        category: "statement",
-        subcategory: "Variables",
-        theme: "purple",
-        title: "Assign",
-        shortDesc: "Calcola il risultato di un'espressione e lo memorizza dentro una variabile.",
-        detail: "L'istruzione Assign (Assegnazione) valuta l'espressione scritta a destra e salva il risultato nella variabile indicata a sinistra, sostituendo l'eventuale valore memorizzato in precedenza.",
-        points: [
-          "Può assegnare valori costanti (es. totale = 0), formule matematiche (es. area = base * altezza / 2) o testi.",
-          "Permette di aggiornare una variabile usando il suo stesso valore precedente (es. contatore = contatore + 1).",
-          "È rappresentato da un rettangolo semplice con bordo viola/magenta."
-        ],
-        example: "Assign somma = a + b\nAssign contatore = contatore + 1",
-        svg: `<svg width="110" height="40" viewBox="0 0 110 40">
-                <rect x="6" y="4" width="98" height="32" fill="#4d3770" stroke="#df7aef" stroke-width="2"/>
-                <text x="55" y="25" text-anchor="middle" fill="#f4b8ff" font-size="13" font-family="Segoe UI, sans-serif">Assign</text>
-              </svg>`
-      },
-      {
-        id: "if",
-        category: "statement",
-        subcategory: "Control",
-        theme: "cyan",
-        title: "If",
-        shortDesc: "Sceglie tra due percorsi alternativi in base a una condizione Vero o Falso.",
-        detail: "L'istruzione If (Selezione) verifica una condizione logica. Se l'espressione risulta True (Vero), il flusso prosegue lungo il ramo di destra; se risulta False (Falso), segue il ramo di sinistra.",
-        points: [
-          "Utilizza operatori relazionali (==, !=, <, <=, >, >=) e logici (And, Or, Not).",
-          "Uno dei due rami può anche rimanere vuoto se serve eseguire azioni solo quando la condizione è vera.",
-          "È rappresentato dal classico rombo azzurro di decisione."
-        ],
-        example: "If voto >= 6\n  True  -> Output \"Promosso\"\n  False -> Output \"Recupero\"",
-        svg: `<svg width="110" height="42" viewBox="0 0 110 42">
-                <polygon points="55,3 104,21 55,39 6,21" fill="#364c78" stroke="#7cc5f8" stroke-width="2"/>
-                <text x="55" y="25" text-anchor="middle" fill="#a8dcff" font-size="13" font-family="Segoe UI, sans-serif">If</text>
-              </svg>`
-      },
-      {
-        id: "call",
-        category: "statement",
-        subcategory: "Control",
-        theme: "cyan",
-        title: "Call",
-        shortDesc: "Richiama una funzione secondaria passando gli eventuali parametri richiesti.",
-        detail: "L'istruzione Call trasferisce temporaneamente il controllo del programma a una funzione (sottoprogramma) creata dall'utente. Una volta terminata la funzione chiamata, l'esecuzione riprende dal blocco subito successivo al Call.",
-        points: [
-          "Consente di suddividere problemi complessi in moduli riutilizzabili e più facili da leggere.",
-          "Permette di passare argomenti tra parentesi tonde (es. StampaMenu(livello)).",
-          "È rappresentato da un rettangolo azzurro con due barre verticali ai lati."
-        ],
-        example: "Call CalcolaMedia(voto1, voto2)",
-        svg: `<svg width="110" height="40" viewBox="0 0 110 40">
-                <rect x="6" y="4" width="98" height="32" fill="#364c78" stroke="#7cc5f8" stroke-width="2"/>
-                <line x1="16" y1="4" x2="16" y2="36" stroke="#7cc5f8" stroke-width="1.5"/>
-                <line x1="94" y1="4" x2="94" y2="36" stroke="#7cc5f8" stroke-width="1.5"/>
-                <text x="55" y="25" text-anchor="middle" fill="#a8dcff" font-size="13" font-family="Segoe UI, sans-serif">Call</text>
-              </svg>`
-      },
+  <!-- Finestra Modale Studio AI: Generatore Flowchart, Simulatore ed Esportazione -->
+  <div class="dialog-overlay" id="generatorOverlay" role="dialog" aria-modal="true" aria-labelledby="generatorTitle">
+    <div class="dialog-box generator-box">
+      <div class="dialog-header">
+        <div class="dialog-header-title">
+          <span id="generatorTitle">Flowgorithm Chromagram — Studio AI &amp; Simulatore</span>
+        </div>
+        <div class="dialog-header-controls">
+          <label for="diagramThemeSelect" style="font-size:0.74rem; color:var(--text-soft); font-weight:600;">Stile Diagramma:</label>
+          <select id="diagramThemeSelect" class="dialog-theme-select" aria-label="Tema grafico del diagramma">
+            <option value="chromagram">Chromagram</option>
+            <option value="classic">Classico Flowgorithm</option>
+            <option value="pastel">Pastello</option>
+          </select>
+          <button type="button" class="dialog-close-x" id="generatorCloseX" aria-label="Chiudi generatore">&times;</button>
+        </div>
+      </div>
 
-      // === CLIPBOARD & TERMINALI (2 pulsanti) ===
-      {
-        id: "clipboard",
-        category: "misc",
-        subcategory: "Clipboard",
-        theme: "neutral",
-        title: "Clipboard",
-        shortDesc: "Copia, taglia e incolla singoli blocchi o interi rami del diagramma di flusso.",
-        detail: "La sezione Clipboard del menu di inserimento consente di riutilizzare rapidamente parti del flowchart senza doverle ricostruire da zero.",
-        points: [
-          "Permette di selezionare un singolo blocco oppure un'intera struttura composta.",
-          "Dopo aver copiato un blocco negli appunti, cliccando su una freccia del diagramma è possibile incollarlo direttamente dalla sezione Clipboard.",
-          "Velocizza notevolmente la creazione di algoritmi ripetitivi."
-        ],
-        example: "Seleziona blocco -> Copia -> Clicca sulla freccia -> Incolla da Clipboard",
-        svg: `<svg width="110" height="40" viewBox="0 0 110 40">
-                <rect x="37" y="7" width="22" height="27" rx="2" fill="#c8cbd4" stroke="#6e7278" stroke-width="1.5"/>
-                <rect x="43" y="4" width="10" height="5" rx="1" fill="#8b909c"/>
-                <rect x="51" y="13" width="20" height="23" rx="1.5" fill="#f3f4f8" stroke="#6e7278" stroke-width="1.5"/>
-                <line x1="55" y1="18" x2="67" y2="18" stroke="#7e8494" stroke-width="1.5"/>
-                <line x1="55" y1="23" x2="67" y2="23" stroke="#7e8494" stroke-width="1.5"/>
-                <line x1="55" y1="28" x2="63" y2="28" stroke="#7e8494" stroke-width="1.5"/>
-              </svg>`
-      },
-      {
-        id: "main-end",
-        category: "misc",
-        subcategory: "Terminali",
-        theme: "neutral",
-        title: "Main / End (Terminali)",
-        shortDesc: "Delimitano il punto di partenza (Main) e la fine (End) del programma principale.",
-        detail: "Ogni nuovo progetto Flowgorithm nasce con due blocchi arrotondati collegati da una freccia: Main (inizio dell'esecuzione) ed End (terminazione del programma).",
-        points: [
-          "Tutte le istruzioni del programma principale devono essere inserite lungo la linea di flusso tra Main ed End.",
-          "Nelle funzioni secondarie, il blocco iniziale mostra il nome della funzione e i suoi parametri al posto di Main.",
-          "Hanno la forma di uno stadio arrotondato con contorno chiaro."
-        ],
-        example: "( Main ) ---> [ Istruzioni del programma ] ---> ( End )",
-        svg: `<svg width="110" height="40" viewBox="0 0 110 40">
-                <rect x="13" y="5" width="84" height="30" rx="15" fill="#363b6b" stroke="#cfd4f0" stroke-width="1.8"/>
-                <text x="55" y="24" text-anchor="middle" fill="#f4f6ff" font-size="13" font-family="Segoe UI, sans-serif">Main</text>
-              </svg>`
-      },
-
-      // === ESECUZIONE & PANNELLI (5 pulsanti) ===
-      {
-        id: "run",
-        category: "execution",
-        subcategory: "Esecuzione",
-        theme: "green",
-        title: "Run (Esegui)",
-        shortDesc: "Avvia l'esecuzione completa del diagramma dall'inizio fino alla fine.",
-        detail: "Il pulsante verde triangolare Run avvia l'esecuzione continua del flowchart. Flowgorithm percorre automaticamente tutte le istruzioni seguendo le frecce e le condizioni logiche.",
-        points: [
-          "L'esecuzione continua finché non raggiunge il blocco End.",
-          "Si interrompe momentaneamente solo se incontra un blocco Input (in attesa di dati).",
-          "È il comando principale per testare il funzionamento complessivo dell'algoritmo."
-        ],
-        example: "Premi Run (▶) -> Inserisci eventuali Input nella Console -> Leggi il risultato finale",
-        svg: `<svg width="110" height="40" viewBox="0 0 110 40">
-                <polygon points="41,6 75,20 41,34" fill="#66d490" stroke="#1d4b2c" stroke-width="2" stroke-linejoin="round"/>
-              </svg>`
-      },
-      {
-        id: "step",
-        category: "execution",
-        subcategory: "Esecuzione",
-        theme: "green",
-        title: "Step (Passo-Passo)",
-        shortDesc: "Esegue un singolo blocco alla volta per osservare ogni passaggio dell'algoritmo.",
-        detail: "Il pulsante verde Step permette di avanzare di una sola istruzione per ciascun clic, evidenziando sul diagramma il blocco che sta per essere eseguito.",
-        points: [
-          "Fondamentale per capire esattamente quale ramo viene scelto da un If.",
-          "Abbinato al pannello Variable Watch consente di vedere il valore delle variabili cambiare riga dopo riga.",
-          "Ideale per individuare errori logici (debug)."
-        ],
-        example: "Premi Step (|▶) ripetutamente per avanzare istruzione dopo istruzione",
-        svg: `<svg width="110" height="40" viewBox="0 0 110 40">
-                <rect x="37" y="6" width="7" height="28" fill="#66d490" stroke="#1d4b2c" stroke-width="1.8"/>
-                <polygon points="51,6 77,20 51,34" fill="#66d490" stroke="#1d4b2c" stroke-width="1.8" stroke-linejoin="round"/>
-              </svg>`
-      },
-      {
-        id: "pause-stop",
-        category: "execution",
-        subcategory: "Esecuzione",
-        theme: "neutral",
-        title: "Pause & Stop",
-        shortDesc: "Mettono in pausa temporanea o arrestano immediatamente l'esecuzione in corso.",
-        detail: "Durante l'esecuzione del programma, i due pulsanti grigi della barra degli strumenti offrono il controllo totale sullo stato di avanzamento: Pause sospende l'esecuzione, mentre Stop la termina definitivamente.",
-        points: [
-          "Pause (due barre verticali): congela il programma nel punto corrente consentendo di ispezionare le variabili o proseguire con Step.",
-          "Stop (quadrato): interrompe subito l'esecuzione e riporta il diagramma allo stato iniziale.",
-          "Quando nessun programma è in esecuzione, entrambi i pulsanti appaiono disattivati in grigio."
-        ],
-        example: "Esecuzione in corso -> Premi Pause (❚❚) per sospendere o Stop (■) per interrompere",
-        svg: `<svg width="110" height="40" viewBox="0 0 110 40">
-                <rect x="23" y="7" width="7" height="26" fill="#b4b7ba" stroke="#6e7278" stroke-width="1.5"/>
-                <rect x="35" y="7" width="7" height="26" fill="#b4b7ba" stroke="#6e7278" stroke-width="1.5"/>
-                <rect x="61" y="7" width="26" height="26" fill="#b4b7ba" stroke="#6e7278" stroke-width="1.5"/>
-              </svg>`
-      },
-      {
-        id: "variable-watch",
-        category: "execution",
-        subcategory: "Pannelli Workspace",
-        theme: "purple",
-        title: "Variable Watch",
-        shortDesc: "Mostra in tempo reale tutte le variabili dichiarate, il loro tipo e il valore attuale.",
-        detail: "La finestra Variable Watch (Controllo Variabili) è il pannello situato in alto a destra nell'area di lavoro di Flowgorithm. Elenca automaticamente ogni variabile man mano che viene dichiarata e aggiorna istantaneamente il suo contenuto.",
-        points: [
-          "Visualizza nome, tipo di dato e valore corrente di variabili semplici e interi vettori (Array).",
-          "Evidenzia visivamente le modifiche ai valori durante l'esecuzione passo-passo con Step.",
-          "Aiuta a verificare se i calcoli intermedi corrispondono a quanto previsto."
-        ],
-        example: "Variable Watch:\n• somma (Integer) = 42\n• media (Real) = 8.4",
-        svg: `<svg width="110" height="40" viewBox="0 0 110 40">
-                <rect x="15" y="5" width="80" height="30" rx="3" fill="#2e325c" stroke="#df7aef" stroke-width="1.8"/>
-                <line x1="15" y1="14" x2="95" y2="14" stroke="#df7aef" stroke-width="1.4"/>
-                <line x1="55" y1="14" x2="55" y2="35" stroke="#df7aef" stroke-width="1.4"/>
-                <text x="35" y="28" text-anchor="middle" fill="#f4b8ff" font-size="11" font-family="Consolas, monospace">x</text>
-                <text x="75" y="28" text-anchor="middle" fill="#66d490" font-size="11" font-family="Consolas, monospace">10</text>
-              </svg>`
-      },
-      {
-        id: "console",
-        category: "execution",
-        subcategory: "Pannelli Workspace",
-        theme: "cyan",
-        title: "Console",
-        shortDesc: "Finestra testuale in cui compaiono gli Output e si digitano i valori di Input.",
-        detail: "La finestra Console (in basso a destra nell'interfaccia) rappresenta il terminale di comunicazione tra l'utente e il programma in esecuzione.",
-        points: [
-          "Stampa in ordine cronologico tutti i messaggi prodotti dai blocchi Output.",
-          "Quando viene raggiunto un blocco Input, attiva la casella di testo inferiore con il pulsante freccia di invio per inserire il dato.",
-          "Permette anche di copiare o cancellare la cronologia dei messaggi visualizzati."
-        ],
-        example: "Console:\n> Inserisci un numero:\n[ 25 ]  [ ↑ ]",
-        svg: `<svg width="110" height="40" viewBox="0 0 110 40">
-                <rect x="15" y="5" width="80" height="30" rx="3" fill="#2e325c" stroke="#7cc5f8" stroke-width="1.8"/>
-                <text x="23" y="20" fill="#a8dcff" font-size="11" font-family="Consolas, monospace">&gt;_ Output</text>
-                <rect x="21" y="24" width="54" height="7" rx="1.5" fill="#252849" stroke="#7cc5f8" stroke-width="1"/>
-                <rect x="78" y="24" width="11" height="7" rx="1.5" fill="#364c78" stroke="#7cc5f8" stroke-width="1"/>
-              </svg>`
-      },
-
-      // === ESPORTAZIONE & STILE (3 pulsanti) ===
-      {
-        id: "export-image",
-        category: "export-style",
-        subcategory: "Esportazione",
-        theme: "cyan",
-        title: "Copy & Export Image / Vector",
-        shortDesc: "Copia o salva il diagramma come immagine (PNG/JPG) o grafica vettoriale (SVG/EMF).",
-        detail: "Dal menu di esportazione di Flowgorithm è possibile salvare il proprio diagramma di flusso in diversi formati grafici adatti a relazioni, presentazioni o stampe ad alta definizione.",
-        points: [
-          "Copy Image to Clipboard: copia direttamente il diagramma negli appunti per incollarlo subito in un documento.",
-          "Export to an Image File...: salva il flowchart come file immagine raster (PNG, BMP o JPEG).",
-          "Export to a Vector Graphics File...: esporta in formato vettoriale (SVG o EMF) ingrandibile all'infinito senza sgranature."
-        ],
-        example: "• Copy Image to Clipboard\n• Export to an Image File...\n• Export to a Vector Graphics File...",
-        svg: `<svg width="110" height="40" viewBox="0 0 110 40">
-                <rect x="25" y="6" width="60" height="28" rx="3" fill="#364c78" stroke="#7cc5f8" stroke-width="1.8"/>
-                <circle cx="41" cy="15" r="3.5" fill="#f9d423"/>
-                <polygon points="31,30 47,19 58,26 67,21 79,30" fill="#66d490"/>
-              </svg>`
-      },
-      {
-        id: "style-editors",
-        category: "export-style",
-        subcategory: "Personalizzazione",
-        theme: "purple",
-        title: "Colour Scheme & Chart Style Editor",
-        shortDesc: "Personalizza i colori dei singoli blocchi, lo sfondo, lo spessore delle linee e i font.",
-        detail: "Flowgorithm mette a disposizione due editor dedicati per modificare ogni dettaglio visivo dei diagrammi di flusso secondo le proprie preferenze.",
-        points: [
-          "Colour Scheme Editor...: permette di scegliere manualmente i colori di riempimento, bordo e testo per ciascun tipo di simbolo e per lo sfondo.",
-          "Chart Style Editor...: consente di regolare spessore delle linee, stile delle frecce di collegamento, ombreggiature e caratteri tipografici.",
-          "Le impostazioni create possono essere salvate e riutilizzate nei progetti successivi."
-        ],
-        example: "• Colour Scheme Editor...\n• Chart Style Editor...",
-        svg: `<svg width="110" height="40" viewBox="0 0 110 40">
-                <rect x="21" y="7" width="30" height="26" rx="3" fill="#4d3770" stroke="#df7aef" stroke-width="1.8"/>
-                <rect x="59" y="7" width="30" height="26" rx="3" fill="#364c78" stroke="#7cc5f8" stroke-width="1.8"/>
-                <line x1="51" y1="20" x2="59" y2="20" stroke="#cfd4f0" stroke-width="2"/>
-              </svg>`
-      },
-      {
-        id: "download-colour-scheme",
-        category: "export-style",
-        subcategory: "Temi Colore",
-        theme: "neutral",
-        title: "Download Colour Scheme",
-        shortDesc: "Scarica e applica combinazioni di colori pronte suddivise per categorie tematiche.",
-        detail: "La finestra Download Colour Scheme consente di sfogliare e scaricare direttamente dal sito ufficiale di Flowgorithm numerosi temi cromatici già configurati, visualizzando in tempo reale l'anteprima dei blocchi.",
-        points: [
-          "Include categorie come: Classic, Classic Computers, Classic Software, Computers & Technology, Education, Food, History, Holidays, Miscellaneous e Movies & Television.",
-          "Mostra sulla destra un'anteprima immediata dei blocchi con i colori selezionati.",
-          "Offre l'opzione 'Apply the Colour Scheme to All' per applicare il tema scelto all'intero progetto."
-        ],
-        example: "Categorie disponibili:\nClassic • Education • Computers & Technology • Classic Software ...",
-        svg: `<svg width="110" height="40" viewBox="0 0 110 40">
-                <circle cx="55" cy="20" r="14" fill="none" stroke="#cfd4f0" stroke-width="1.5"/>
-                <path d="M55,20 L55,6 A14,14 0 0,1 67,13 Z" fill="#e94e77"/>
-                <path d="M55,20 L67,13 A14,14 0 0,1 67,27 Z" fill="#f4a236"/>
-                <path d="M55,20 L67,27 A14,14 0 0,1 55,34 Z" fill="#f9d423"/>
-                <path d="M55,20 L55,34 A14,14 0 0,1 43,27 Z" fill="#56c568"/>
-                <path d="M55,20 L43,27 A14,14 0 0,1 43,13 Z" fill="#4a90e2"/>
-                <path d="M55,20 L43,13 A14,14 0 0,1 55,6 Z" fill="#9b59b6"/>
-                <circle cx="55" cy="20" r="5" fill="#2e325c"/>
-              </svg>`
-      }
-    ];
-
-    const groupsMeta = [
-      { key: "statement", title: "Statement — Istruzioni del Diagramma", sub: "Input/Output • Variables • Control" },
-      { key: "misc", title: "Clipboard & Blocchi Terminali", sub: "Clipboard • Main/End" },
-      { key: "execution", title: "Controlli di Esecuzione e Pannelli", sub: "Run • Step • Pause/Stop • Variable Watch • Console" },
-      { key: "export-style", title: "Esportazione e Stile Grafico", sub: "Export • Style Editor • Download Colour Scheme" }
-    ];
-
-    const groupsRoot = document.getElementById("groupsRoot");
-    const searchInput = document.getElementById("searchInput");
-    const navButtons = document.querySelectorAll(".nav-item");
-    const emptyState = document.getElementById("emptyState");
-
-    let activeCategory = "all";
-    let searchTerm = "";
-
-    function buildUI() {
-      groupsRoot.innerHTML = "";
-
-      groupsMeta.forEach(group => {
-        const section = document.createElement("section");
-        section.className = "group-block";
-        section.dataset.category = group.key;
-
-        section.innerHTML = `
-          <div class="group-bar">
-            <h2>${group.title}</h2>
-            <span class="group-line"></span>
-            <span class="group-sub">${group.sub}</span>
+      <div class="gen-body">
+        <!-- Input & Quick Examples -->
+        <div class="gen-input-bar">
+          <div class="gen-input-row">
+            <textarea
+              id="problemInput"
+              class="gen-textarea"
+              placeholder="Descrivi un problema in italiano (es. Qual è il maggiore di due numeri? oppure Calcola il fattoriale di N con un ciclo For) — Ctrl+Invio per generare"
+            ></textarea>
+            <div class="gen-action-col">
+              <button type="button" class="gen-run-btn" id="generateFlowBtn">
+                <svg width="13" height="13" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                  <polygon points="3,1 14,8 3,15"></polygon>
+                </svg>
+                <span id="generateFlowBtnText">Genera Flowchart</span>
+              </button>
+              <button type="button" class="gen-sec-btn" id="clearFlowBtn">Pulisci</button>
+            </div>
           </div>
-          <div class="cards-grid"></div>
-        `;
 
-        const grid = section.querySelector(".cards-grid");
+          <div class="gen-examples">
+            <span class="gen-examples-label">Esempi:</span>
+            <button type="button" class="gen-chip" data-example="Qual è il maggiore di due numeri?">Maggiore di 2 numeri</button>
+            <button type="button" class="gen-chip" data-example="Chiedi all'utente un numero intero e verifica se è pari o dispari">Pari o dispari</button>
+            <button type="button" class="gen-chip" data-example="Chiedi il raggio di un cerchio e calcola area e circonferenza">Area del cerchio</button>
+            <button type="button" class="gen-chip" data-example="Calcola il fattoriale di N usando un ciclo For">Fattoriale (For)</button>
+            <button type="button" class="gen-chip" data-example="Leggi numeri finché l'utente non inserisce 0 e calcola la media con While">Media fino a 0 (While)</button>
+            <button type="button" class="gen-chip" data-example="Chiedi quanti numeri N inserire, leggi gli N numeri e trova il massimo">Massimo tra N numeri</button>
+            <button type="button" class="gen-chip" data-example="Stampa la tabellina di un numero da 1 a 10">Tabellina</button>
+            <button type="button" class="gen-chip" data-example="Verifica se un numero intero è un numero primo">Numero primo</button>
+            <button type="button" class="gen-chip" data-example="Chiedi tre voti, calcola la media e stampa se è promosso o bocciato">Media 3 voti</button>
+            <button type="button" class="gen-chip" data-example="Chiedi il prezzo e la percentuale di sconto, calcola il prezzo finale">Sconto %</button>
+            <button type="button" class="gen-chip" data-example="Chiedi un numero e stampa se è positivo, negativo o zero">Positivo / Negativo / Zero</button>
+          </div>
+        </div>
 
-        itemsData
-          .filter(item => item.category === group.key)
-          .forEach(item => {
-            const btn = document.createElement("button");
-            btn.type = "button";
-            btn.className = "tool-btn";
-            btn.dataset.theme = item.theme;
-            btn.dataset.search = `${item.title} ${item.subcategory} ${item.shortDesc}`.toLowerCase();
+        <!-- Status Strip -->
+        <div class="gen-status-strip">
+          <div id="genSummaryText">Pronto. Inserisci un problema o scegli un esempio rapido.</div>
+          <span id="engineBadge" class="engine-badge">Motore Locale</span>
+        </div>
 
-            btn.innerHTML = `
-              <div class="tool-header">
-                <div>${item.svg}</div>
-                <span class="tool-tag">${item.subcategory}</span>
+        <!-- Workspace Grid: Canvas SVG (Left) + 3-Tab Panel (Right) -->
+        <div class="gen-workspace-grid">
+          <!-- Interactive SVG Canvas -->
+          <div class="gen-canvas-col">
+            <div class="gen-canvas-toolbar">
+              <div class="gen-zoom-group">
+                <button type="button" class="zoom-btn" id="btnZoomIn" title="Zoom In">+</button>
+                <button type="button" class="zoom-btn" id="btnZoomOut" title="Zoom Out">&minus;</button>
+                <button type="button" class="zoom-btn" id="btnZoomReset" title="Adatta / 100%">Reset</button>
+                <span class="zoom-readout" id="zoomReadout">100%</span>
               </div>
-              <div class="tool-title">${item.title}</div>
-              <p class="tool-preview">${item.shortDesc}</p>
-              <span class="tool-action">Apri scheda dettagliata &rarr;</span>
-            `;
+              <span class="canvas-hint">Trascina per spostare &bull; Rotella per zoomare</span>
+            </div>
 
-            btn.addEventListener("click", () => openDialog(item));
-            grid.appendChild(btn);
+            <div class="gen-stage-viewport" id="studioViewport">
+              <svg id="studioSvg" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <marker id="studioArrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+                    <path d="M0,1 L9,5 L0,9 Z" fill="#cfd4f0" />
+                  </marker>
+                </defs>
+                <g id="studioPanZoomGroup"></g>
+              </svg>
+            </div>
+          </div>
+
+          <!-- Right Panel with 3 Tabs -->
+          <div class="gen-side-panel">
+            <div class="side-tabs-bar">
+              <button type="button" class="side-tab-btn active" data-sidetab="sim">Simulatore</button>
+              <button type="button" class="side-tab-btn" data-sidetab="pseudo">Pseudocodice</button>
+              <button type="button" class="side-tab-btn" data-sidetab="export">Esporta</button>
+            </div>
+
+            <!-- Tab 1: Simulatore -->
+            <div class="side-tab-pane active" id="pane-sim">
+              <div class="sim-toolbar">
+                <button type="button" class="sim-btn-run" id="btnSimRun">&#9654; Run</button>
+                <button type="button" class="sim-btn-step" id="btnSimStep">|&#9654; Step</button>
+                <button type="button" class="sim-btn-next" id="btnSimNext">Avanti &rarr;</button>
+                <button type="button" class="sim-btn-stop" id="btnSimStop">&#9632; Stop</button>
+              </div>
+
+              <div class="dialog-subhead" style="margin-bottom:0;">Variable Watch</div>
+              <div class="watch-box">
+                <table class="watch-table">
+                  <thead>
+                    <tr>
+                      <th>Nome</th>
+                      <th>Tipo</th>
+                      <th>Valore</th>
+                    </tr>
+                  </thead>
+                  <tbody id="watchTableBody">
+                    <tr><td colspan="3" style="text-align:center; color:var(--text-dim); font-family:'Segoe UI',sans-serif;">Nessuna esecuzione attiva</td></tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <div class="dialog-subhead" style="margin-bottom:0;">Console</div>
+              <div class="console-box" id="simConsole">
+                <div class="console-sys">Premi &#9654; Run o |&#9654; Step per eseguire il flowchart.</div>
+              </div>
+
+              <form class="console-input-form" id="simInputForm">
+                <input type="text" class="console-input-field" id="simInputField" autocomplete="off" placeholder="Inserisci valore..." />
+                <button type="submit" class="console-input-send">Invio</button>
+              </form>
+            </div>
+
+            <!-- Tab 2: Pseudocodice -->
+            <div class="side-tab-pane" id="pane-pseudo">
+              <div class="dialog-subhead" style="margin-bottom:0;">Pseudocodice Flowgorithm</div>
+              <div class="gen-pseudo-code" id="genPseudoCode">// Genera un diagramma per visualizzare lo pseudocodice...</div>
+              <button type="button" class="gen-sec-btn" id="copyPseudoBtn" disabled>Copia testo</button>
+            </div>
+
+            <!-- Tab 3: Esporta -->
+            <div class="side-tab-pane" id="pane-export">
+              <div class="export-card">
+                <h4>File Flowgorithm (.fprg)</h4>
+                <p>Esporta in formato XML Flowgorithm 4.2, pronto per essere aperto, modificato e convertito in codice su Flowgorithm Desktop.</p>
+                <button type="button" class="gen-run-btn" id="btnExportFprg" disabled>Scarica .fprg</button>
+              </div>
+
+              <div class="export-card">
+                <h4>Grafica Vettoriale &amp; Immagine</h4>
+                <p>Salva il diagramma come SVG vettoriale scalabile oppure come immagine PNG ad alta risoluzione (2x).</p>
+                <div style="display:flex; gap:0.5rem;">
+                  <button type="button" class="gen-sec-btn" id="btnExportSvg" disabled style="flex:1;">Scarica SVG</button>
+                  <button type="button" class="gen-sec-btn" id="btnExportPng" disabled style="flex:1;">Scarica PNG</button>
+                </div>
+              </div>
+
+              <div class="export-card">
+                <h4>Documentazione Ufficiale</h4>
+                <p>Consulta le specifiche ufficiali di blocchi, operatori e funzioni intrinseche sul sito di Flowgorithm.</p>
+                <a
+                  href="http://www.flowgorithm.org/documentation/index.html"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="gen-sec-btn"
+                  style="text-decoration:none;"
+                >
+                  Apri flowgorithm.org/documentation &nearr;
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="dialog-footer">
+        <button type="button" class="dialog-ok-btn" id="generatorOkBtn">Chiudi</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // =======================================================================
+      // 1. DATI ORIGINALI DELLA GUIDA (15 FUNZIONI FLOWGORITHM CHROMAGRAM)
+      // =======================================================================
+      const itemsData = [
+        {
+          id: "input",
+          category: "statement",
+          subcategory: "Input / Output",
+          theme: "purple",
+          title: "Input",
+          shortDesc: "Legge un dato inserito dall'utente tramite tastiera e lo salva in una variabile.",
+          detail: "L'istruzione Input interrompe momentaneamente l'esecuzione per chiedere all'utente di digitare un valore nella finestra Console. Il dato inserito viene immediatamente memorizzato all'interno di una variabile già dichiarata in precedenza.",
+          points: [
+            "Richiede che la variabile di destinazione sia stata creata prima con un blocco Declare.",
+            "Il valore digitato dall'utente deve essere compatibile con il tipo della variabile (Integer, Real, String o Boolean).",
+            "In Flowgorithm è rappresentato da un parallelogramma con bordo viola/magenta."
+          ],
+          example: "Declare numero As Integer\nInput numero  // L'utente digita un valore nella Console",
+          svg: `<svg width="110" height="40" viewBox="0 0 110 40">
+                  <polygon points="18,4 104,4 92,36 6,36" fill="#503973" stroke="#df7aef" stroke-width="2"/>
+                  <text x="55" y="24" text-anchor="middle" fill="#f4b8ff" font-size="13" font-family="Segoe UI, sans-serif">Input</text>
+                </svg>`
+        },
+        {
+          id: "output",
+          category: "statement",
+          subcategory: "Input / Output",
+          theme: "cyan",
+          title: "Output",
+          shortDesc: "Visualizza nella Console il valore di un'espressione, un testo o una variabile.",
+          detail: "L'istruzione Output valuta un'espressione (come una frase racchiusa tra virgolette, il contenuto di una variabile oppure il risultato di un calcolo) e lo stampa nella finestra Console per mostrarlo all'utente.",
+          points: [
+            "Permette di concatenare testi e variabili utilizzando l'operatore & (es. \"Risultato: \" & somma).",
+            "Include l'opzione Newline (attiva per impostazione predefinita) per andare automaticamente a capo dopo la stampa.",
+            "È rappresentato da un parallelogramma con bordo azzurro/ciano."
+          ],
+          example: "Output \"Il risultato è: \" & risultato",
+          svg: `<svg width="110" height="40" viewBox="0 0 110 40">
+                  <polygon points="18,4 104,4 92,36 6,36" fill="#364c78" stroke="#7cc5f8" stroke-width="2"/>
+                  <text x="55" y="24" text-anchor="middle" fill="#a8dcff" font-size="13" font-family="Segoe UI, sans-serif">Output</text>
+                </svg>`
+        },
+        {
+          id: "declare",
+          category: "statement",
+          subcategory: "Variables",
+          theme: "purple",
+          title: "Declare",
+          shortDesc: "Crea una o più variabili (o array) definendone il nome e il tipo di dato.",
+          detail: "L'istruzione Declare alloca spazio nella memoria del programma per conservare i dati. In Flowgorithm ogni variabile deve essere obbligatoriamente dichiarata prima di poter essere usata in blocchi Input, Assign o Output.",
+          points: [
+            "Supporta quattro tipi di dati fondamentali: Integer (numeri interi), Real (numeri decimali), String (testo) e Boolean (True/False).",
+            "Consente anche di dichiarare vettori (Array) spuntando l'apposita casella e indicando la dimensione.",
+            "È riconoscibile dal rettangolo viola con doppia linea interna superiore e laterale."
+          ],
+          example: "Declare eta As Integer\nDeclare voti[5] As Real",
+          svg: `<svg width="110" height="40" viewBox="0 0 110 40">
+                  <rect x="6" y="4" width="98" height="32" fill="#4d3770" stroke="#df7aef" stroke-width="2"/>
+                  <line x1="6" y1="11" x2="104" y2="11" stroke="#df7aef" stroke-width="1.5"/>
+                  <line x1="15" y1="4" x2="15" y2="36" stroke="#df7aef" stroke-width="1.5"/>
+                  <text x="59" y="27" text-anchor="middle" fill="#f4b8ff" font-size="13" font-family="Segoe UI, sans-serif">Declare</text>
+                </svg>`
+        },
+        {
+          id: "assign",
+          category: "statement",
+          subcategory: "Variables",
+          theme: "purple",
+          title: "Assign",
+          shortDesc: "Calcola il risultato di un'espressione e lo memorizza dentro una variabile.",
+          detail: "L'istruzione Assign (Assegnazione) valuta l'espressione scritta a destra e salva il risultato nella variabile indicata a sinistra, sostituendo l'eventuale valore memorizzato in precedenza.",
+          points: [
+            "Può assegnare valori costanti (es. totale = 0), formule matematiche (es. area = base * altezza / 2) o testi.",
+            "Permette di aggiornare una variabile usando il suo stesso valore precedente (es. contatore = contatore + 1).",
+            "È rappresentato da un rettangolo semplice con bordo viola/magenta."
+          ],
+          example: "Assign somma = a + b\nAssign contatore = contatore + 1",
+          svg: `<svg width="110" height="40" viewBox="0 0 110 40">
+                  <rect x="6" y="4" width="98" height="32" fill="#4d3770" stroke="#df7aef" stroke-width="2"/>
+                  <text x="55" y="25" text-anchor="middle" fill="#f4b8ff" font-size="13" font-family="Segoe UI, sans-serif">Assign</text>
+                </svg>`
+        },
+        {
+          id: "if",
+          category: "statement",
+          subcategory: "Control",
+          theme: "cyan",
+          title: "If",
+          shortDesc: "Sceglie tra due percorsi alternativi in base a una condizione Vero o Falso.",
+          detail: "L'istruzione If (Selezione) verifica una condizione logica. Se l'espressione risulta True (Vero), il flusso prosegue lungo il ramo di destra; se risulta False (Falso), segue il ramo di sinistra.",
+          points: [
+            "Utilizza operatori relazionali (==, !=, <, <=, >, >=) e logici (And, Or, Not).",
+            "Uno dei due rami può anche rimanere vuoto se serve eseguire azioni solo quando la condizione è vera.",
+            "È rappresentato dal classico rombo azzurro di decisione."
+          ],
+          example: "If voto >= 6\n  True  -> Output \"Promosso\"\n  False -> Output \"Recupero\"",
+          svg: `<svg width="110" height="42" viewBox="0 0 110 42">
+                  <polygon points="55,3 104,21 55,39 6,21" fill="#364c78" stroke="#7cc5f8" stroke-width="2"/>
+                  <text x="55" y="25" text-anchor="middle" fill="#a8dcff" font-size="13" font-family="Segoe UI, sans-serif">If</text>
+                </svg>`
+        },
+        {
+          id: "clipboard",
+          category: "misc",
+          subcategory: "Clipboard",
+          theme: "neutral",
+          title: "Clipboard",
+          shortDesc: "Copia, taglia e incolla singoli blocchi o interi rami del diagramma di flusso.",
+          detail: "La sezione Clipboard del menu di inserimento consente di riutilizzare rapidamente parti del flowchart senza doverle ricostruire da zero.",
+          points: [
+            "Permette di selezionare un singolo blocco oppure un'intera struttura composta.",
+            "Dopo aver copiato un blocco negli appunti, cliccando su una freccia del diagramma è possibile incollarlo direttamente dalla sezione Clipboard.",
+            "Velocizza notevolmente la creazione di algoritmi ripetitivi."
+          ],
+          example: "Seleziona blocco -> Copia -> Clicca sulla freccia -> Incolla da Clipboard",
+          svg: `<svg width="110" height="40" viewBox="0 0 110 40">
+                  <rect x="37" y="7" width="22" height="27" rx="2" fill="#c8cbd4" stroke="#6e7278" stroke-width="1.5"/>
+                  <rect x="43" y="4" width="10" height="5" rx="1" fill="#8b909c"/>
+                  <rect x="51" y="13" width="20" height="23" rx="1.5" fill="#f3f4f8" stroke="#6e7278" stroke-width="1.5"/>
+                  <line x1="55" y1="18" x2="67" y2="18" stroke="#7e8494" stroke-width="1.5"/>
+                  <line x1="55" y1="23" x2="67" y2="23" stroke="#7e8494" stroke-width="1.5"/>
+                  <line x1="55" y1="28" x2="63" y2="28" stroke="#7e8494" stroke-width="1.5"/>
+                </svg>`
+        },
+        {
+          id: "main-end",
+          category: "misc",
+          subcategory: "Terminali",
+          theme: "neutral",
+          title: "Main / End (Terminali)",
+          shortDesc: "Delimitano il punto di partenza (Main) e la fine (End) del programma principale.",
+          detail: "Ogni nuovo progetto Flowgorithm nasce con due blocchi arrotondati collegati da una freccia: Main (inizio dell'esecuzione) ed End (terminazione del programma).",
+          points: [
+            "Tutte le istruzioni del programma principale devono essere inserite lungo la linea di flusso tra Main ed End.",
+            "Nelle funzioni secondarie, il blocco iniziale mostra il nome della funzione e i suoi parametri al posto di Main.",
+            "Hanno la forma di uno stadio arrotondato con contorno chiaro."
+          ],
+          example: "( Main ) ---> [ Istruzioni del programma ] ---> ( End )",
+          svg: `<svg width="110" height="40" viewBox="0 0 110 40">
+                  <rect x="13" y="5" width="84" height="30" rx="15" fill="#363b6b" stroke="#cfd4f0" stroke-width="1.8"/>
+                  <text x="55" y="24" text-anchor="middle" fill="#f4f6ff" font-size="13" font-family="Segoe UI, sans-serif">Main</text>
+                </svg>`
+        },
+        {
+          id: "run",
+          category: "execution",
+          subcategory: "Esecuzione",
+          theme: "green",
+          title: "Run (Esegui)",
+          shortDesc: "Avvia l'esecuzione completa del diagramma dall'inizio fino alla fine.",
+          detail: "Il pulsante verde triangolare Run avvia l'esecuzione continua del flowchart. Flowgorithm percorre automaticamente tutte le istruzioni seguendo le frecce e le condizioni logiche.",
+          points: [
+            "L'esecuzione continua finché non raggiunge il blocco End.",
+            "Si interrompe momentaneamente solo se incontra un blocco Input (in attesa di dati).",
+            "È il comando principale per testare il funzionamento complessivo dell'algoritmo."
+          ],
+          example: "Premi Run (▶) -> Inserisci eventuali Input nella Console -> Leggi il risultato finale",
+          svg: `<svg width="110" height="40" viewBox="0 0 110 40">
+                  <polygon points="41,6 75,20 41,34" fill="#66d490" stroke="#1d4b2c" stroke-width="2" stroke-linejoin="round"/>
+                </svg>`
+        },
+        {
+          id: "step",
+          category: "execution",
+          subcategory: "Esecuzione",
+          theme: "green",
+          title: "Step (Passo-Passo)",
+          shortDesc: "Esegue un singolo blocco alla volta per osservare ogni passaggio dell'algoritmo.",
+          detail: "Il pulsante verde Step permette di avanzare di una sola istruzione per ciascun clic, evidenziando sul diagramma il blocco che sta per essere eseguito.",
+          points: [
+            "Fondamentale per capire esattamente quale ramo viene scelto da un If.",
+            "Abbinato al pannello Variable Watch consente di vedere il valore delle variabili cambiare riga dopo riga.",
+            "Ideale per individuare errori logici (debug)."
+          ],
+          example: "Premi Step (|▶) ripetutamente per avanzare istruzione dopo istruzione",
+          svg: `<svg width="110" height="40" viewBox="0 0 110 40">
+                  <rect x="37" y="6" width="7" height="28" fill="#66d490" stroke="#1d4b2c" stroke-width="1.8"/>
+                  <polygon points="51,6 77,20 51,34" fill="#66d490" stroke="#1d4b2c" stroke-width="1.8" stroke-linejoin="round"/>
+                </svg>`
+        },
+        {
+          id: "pause-stop",
+          category: "execution",
+          subcategory: "Esecuzione",
+          theme: "neutral",
+          title: "Pause & Stop",
+          shortDesc: "Mettono in pausa temporanea o arrestano immediatamente l'esecuzione in corso.",
+          detail: "Durante l'esecuzione del programma, i due pulsanti grigi della barra degli strumenti offrono il controllo totale sullo stato di avanzamento: Pause sospende l'esecuzione, mentre Stop la termina definitivamente.",
+          points: [
+            "Pause (due barre verticali): congela il programma nel punto corrente consentendo di ispezionare le variabili o proseguire con Step.",
+            "Stop (quadrato): interrompe subito l'esecuzione e riporta il diagramma allo stato iniziale.",
+            "Quando nessun programma è in esecuzione, entrambi i pulsanti appaiono disattivati in grigio."
+          ],
+          example: "Esecuzione in corso -> Premi Pause (❚❚) per sospendere o Stop (■) per interrompere",
+          svg: `<svg width="110" height="40" viewBox="0 0 110 40">
+                  <rect x="23" y="7" width="7" height="26" fill="#b4b7ba" stroke="#6e7278" stroke-width="1.5"/>
+                  <rect x="35" y="7" width="7" height="26" fill="#b4b7ba" stroke="#6e7278" stroke-width="1.5"/>
+                  <rect x="61" y="7" width="26" height="26" fill="#b4b7ba" stroke="#6e7278" stroke-width="1.5"/>
+                </svg>`
+        },
+        {
+          id: "variable-watch",
+          category: "execution",
+          subcategory: "Pannelli Workspace",
+          theme: "purple",
+          title: "Variable Watch",
+          shortDesc: "Mostra in tempo reale tutte le variabili dichiarate, il loro tipo e il valore attuale.",
+          detail: "La finestra Variable Watch (Controllo Variabili) è il pannello situato in alto a destra nell'area di lavoro di Flowgorithm. Elenca automaticamente ogni variabile man mano che viene dichiarata e aggiorna istantaneamente il suo contenuto.",
+          points: [
+            "Visualizza nome, tipo di dato e valore corrente di variabili semplici e interi vettori (Array).",
+            "Evidenzia visivamente le modifiche ai valori durante l'esecuzione passo-passo con Step.",
+            "Aiuta a verificare se i calcoli intermedi corrispondono a quanto previsto."
+          ],
+          example: "Variable Watch:\n• somma (Integer) = 42\n• media (Real) = 8.4",
+          svg: `<svg width="110" height="40" viewBox="0 0 110 40">
+                  <rect x="15" y="5" width="80" height="30" rx="3" fill="#2e325c" stroke="#df7aef" stroke-width="1.8"/>
+                  <line x1="15" y1="14" x2="95" y2="14" stroke="#df7aef" stroke-width="1.4"/>
+                  <line x1="55" y1="14" x2="55" y2="35" stroke="#df7aef" stroke-width="1.4"/>
+                  <text x="35" y="28" text-anchor="middle" fill="#f4b8ff" font-size="11" font-family="Consolas, monospace">x</text>
+                  <text x="75" y="28" text-anchor="middle" fill="#66d490" font-size="11" font-family="Consolas, monospace">10</text>
+                </svg>`
+        },
+        {
+          id: "console",
+          category: "execution",
+          subcategory: "Pannelli Workspace",
+          theme: "cyan",
+          title: "Console",
+          shortDesc: "Finestra testuale in cui compaiono gli Output e si digitano i valori di Input.",
+          detail: "La finestra Console (in basso a destra nell'interfaccia) rappresenta il terminale di comunicazione tra l'utente e il programma in esecuzione.",
+          points: [
+            "Stampa in ordine cronologico tutti i messaggi prodotti dai blocchi Output.",
+            "Quando viene raggiunto un blocco Input, attiva la casella di testo inferiore con il pulsante freccia di invio per inserire il dato.",
+            "Permette anche di copiare o cancellare la cronologia dei messaggi visualizzati."
+          ],
+          example: "Console:\n> Inserisci un numero:\n[ 25 ]  [ ↑ ]",
+          svg: `<svg width="110" height="40" viewBox="0 0 110 40">
+                  <rect x="15" y="5" width="80" height="30" rx="3" fill="#2e325c" stroke="#7cc5f8" stroke-width="1.8"/>
+                  <text x="23" y="20" fill="#a8dcff" font-size="11" font-family="Consolas, monospace">&gt;_ Output</text>
+                  <rect x="21" y="24" width="54" height="7" rx="1.5" fill="#252849" stroke="#7cc5f8" stroke-width="1"/>
+                  <rect x="78" y="24" width="11" height="7" rx="1.5" fill="#364c78" stroke="#7cc5f8" stroke-width="1"/>
+                </svg>`
+        },
+        {
+          id: "export-image",
+          category: "export-style",
+          subcategory: "Esportazione",
+          theme: "cyan",
+          title: "Copy & Export Image / Vector",
+          shortDesc: "Copia o salva il diagramma come immagine (PNG/JPG) o grafica vettoriale (SVG/EMF).",
+          detail: "Dal menu di esportazione di Flowgorithm è possibile salvare il proprio diagramma di flusso in diversi formati grafici adatti a relazioni, presentazioni o stampe ad alta definizione.",
+          points: [
+            "Copy Image to Clipboard: copia direttamente il diagramma negli appunti per incollarlo subito in un documento.",
+            "Export to an Image File...: salva il flowchart come file immagine raster (PNG, BMP o JPEG).",
+            "Export to a Vector Graphics File...: esporta in formato vettoriale (SVG o EMF) ingrandibile all'infinito senza sgranature."
+          ],
+          example: "• Copy Image to Clipboard\n• Export to an Image File...\n• Export to a Vector Graphics File...",
+          svg: `<svg width="110" height="40" viewBox="0 0 110 40">
+                  <rect x="25" y="6" width="60" height="28" rx="3" fill="#364c78" stroke="#7cc5f8" stroke-width="1.8"/>
+                  <circle cx="41" cy="15" r="3.5" fill="#f9d423"/>
+                  <polygon points="31,30 47,19 58,26 67,21 79,30" fill="#66d490"/>
+                </svg>`
+        },
+        {
+          id: "style-editors",
+          category: "export-style",
+          subcategory: "Personalizzazione",
+          theme: "purple",
+          title: "Colour Scheme & Chart Style Editor",
+          shortDesc: "Personalizza i colori dei singoli blocchi, lo sfondo, lo spessore delle linee e i font.",
+          detail: "Flowgorithm mette a disposizione due editor dedicati per modificare ogni dettaglio visivo dei diagrammi di flusso secondo le proprie preferenze.",
+          points: [
+            "Colour Scheme Editor...: permette di scegliere manualmente i colori di riempimento, bordo e testo per ciascun tipo di simbolo e per lo sfondo.",
+            "Chart Style Editor...: consente di regolare spessore delle linee, stile delle frecce di collegamento, ombreggiature e caratteri tipografici.",
+            "Le impostazioni create possono essere salvate e riutilizzate nei progetti successivi."
+          ],
+          example: "• Colour Scheme Editor...\n• Chart Style Editor...",
+          svg: `<svg width="110" height="40" viewBox="0 0 110 40">
+                  <rect x="21" y="7" width="30" height="26" rx="3" fill="#4d3770" stroke="#df7aef" stroke-width="1.8"/>
+                  <rect x="59" y="7" width="30" height="26" rx="3" fill="#364c78" stroke="#7cc5f8" stroke-width="1.8"/>
+                  <line x1="51" y1="20" x2="59" y2="20" stroke="#cfd4f0" stroke-width="2"/>
+                </svg>`
+        },
+        {
+          id: "download-colour-scheme",
+          category: "export-style",
+          subcategory: "Temi Colore",
+          theme: "neutral",
+          title: "Download Colour Scheme",
+          shortDesc: "Scarica e applica combinazioni di colori pronte suddivise per categorie tematiche.",
+          detail: "La finestra Download Colour Scheme consente di sfogliare e scaricare direttamente dal sito ufficiale di Flowgorithm numerosi temi cromatici già configurati, visualizzando in tempo reale l'anteprima dei blocchi.",
+          points: [
+            "Include categorie come: Classic, Classic Computers, Classic Software, Computers & Technology, Education, Food, History, Holidays, Miscellaneous e Movies & Television.",
+            "Mostra sulla destra un'anteprima immediata dei blocchi con i colori selezionati.",
+            "Offre l'opzione 'Apply the Colour Scheme to All' per applicare il tema scelto all'intero progetto."
+          ],
+          example: "Categorie disponibili:\nClassic • Education • Computers & Technology • Classic Software ...",
+          svg: `<svg width="110" height="40" viewBox="0 0 110 40">
+                  <circle cx="55" cy="20" r="14" fill="none" stroke="#cfd4f0" stroke-width="1.5"/>
+                  <path d="M55,20 L55,6 A14,14 0 0,1 67,13 Z" fill="#e94e77"/>
+                  <path d="M55,20 L67,13 A14,14 0 0,1 67,27 Z" fill="#f4a236"/>
+                  <path d="M55,20 L67,27 A14,14 0 0,1 55,34 Z" fill="#f9d423"/>
+                  <path d="M55,20 L55,34 A14,14 0 0,1 43,27 Z" fill="#56c568"/>
+                  <path d="M55,20 L43,27 A14,14 0 0,1 43,13 Z" fill="#4a90e2"/>
+                  <path d="M55,20 L43,13 A14,14 0 0,1 55,6 Z" fill="#9b59b6"/>
+                  <circle cx="55" cy="20" r="5" fill="#2e325c"/>
+                </svg>`
+        }
+      ];
+
+      const groupsMeta = [
+        { key: "statement", title: "Statement — Istruzioni del Diagramma", sub: "Input/Output • Variables • Control" },
+        { key: "misc", title: "Clipboard & Blocchi Terminali", sub: "Clipboard • Main/End" },
+        { key: "execution", title: "Controlli di Esecuzione e Pannelli", sub: "Run • Step • Pause/Stop • Variable Watch • Console" },
+        { key: "export-style", title: "Esportazione e Stile Grafico", sub: "Export • Style Editor • Download Colour Scheme" }
+      ];
+
+      // =======================================================================
+      // 2. TEMI DIAGRAMMA SVG (CHROMAGRAM, CLASSICO FLOWGORITHM, PASTELLO)
+      // =======================================================================
+      function getDiagramPalette(themeName) {
+        if (themeName === 'classic') {
+          return {
+            bg: '#ffffff',
+            terminal: { fill: '#e9d5ff', stroke: '#6b21a8', text: '#3b0764' },
+            declare:  { fill: '#fef9c3', stroke: '#a16207', text: '#713f12' },
+            input:    { fill: '#bae6fd', stroke: '#0369a1', text: '#0c4a6e' },
+            output:   { fill: '#bbf7d0', stroke: '#15803d', text: '#14532d' },
+            assign:   { fill: '#fde68a', stroke: '#b45309', text: '#78350f' },
+            if:       { fill: '#fecdd3', stroke: '#be123c', text: '#881337' },
+            loop:     { fill: '#fed7aa', stroke: '#c2410c', text: '#7c2d12' },
+            comment:  { fill: '#f1f5f9', stroke: '#64748b', text: '#475569' },
+            line:     '#334155',
+            junction: '#ffffff',
+            trueLabel: '#15803d',
+            falseLabel: '#be123c'
+          };
+        }
+        if (themeName === 'pastel') {
+          return {
+            bg: '#fafbff',
+            terminal: { fill: '#f3e8ff', stroke: '#9333ea', text: '#581c87' },
+            declare:  { fill: '#fefce8', stroke: '#ca8a04', text: '#854d0e' },
+            input:    { fill: '#e0f2fe', stroke: '#0284c7', text: '#075985' },
+            output:   { fill: '#dcfce7', stroke: '#16a34a', text: '#166534' },
+            assign:   { fill: '#fffbeb', stroke: '#d97706', text: '#92400e' },
+            if:       { fill: '#ffe4e6', stroke: '#e11d48', text: '#9f1239' },
+            loop:     { fill: '#ffedd5', stroke: '#ea580c', text: '#9a3412' },
+            comment:  { fill: '#f8fafc', stroke: '#94a3b8', text: '#64748b' },
+            line:     '#475569',
+            junction: '#ffffff',
+            trueLabel: '#16a34a',
+            falseLabel: '#e11d48'
+          };
+        }
+        // Default: Chromagram (rispetta Light/Dark della pagina)
+        const cs = getComputedStyle(document.documentElement);
+        const v = function (name, fb) { return cs.getPropertyValue(name).trim() || fb; };
+        return {
+          bg: v('--fc-bg', '#2b2f57'),
+          terminal: { fill: v('--fc-term-fill', '#363b6b'), stroke: v('--fc-term-stroke', '#cfd4f0'), text: v('--fc-term-text', '#ffffff') },
+          declare:  { fill: v('--fc-purple-fill', '#4d3770'), stroke: v('--fc-purple-stroke', '#df7aef'), text: v('--fc-purple-text', '#f7d6ff') },
+          input:    { fill: v('--fc-purple-fill', '#4d3770'), stroke: v('--fc-purple-stroke', '#df7aef'), text: v('--fc-purple-text', '#f7d6ff') },
+          output:   { fill: v('--fc-cyan-fill', '#364c78'), stroke: v('--fc-cyan-stroke', '#7cc5f8'), text: v('--fc-cyan-text', '#d6eeff') },
+          assign:   { fill: v('--fc-purple-fill', '#4d3770'), stroke: v('--fc-purple-stroke', '#df7aef'), text: v('--fc-purple-text', '#f7d6ff') },
+          if:       { fill: v('--fc-cyan-fill', '#364c78'), stroke: v('--fc-cyan-stroke', '#7cc5f8'), text: v('--fc-cyan-text', '#d6eeff') },
+          loop:     { fill: v('--fc-cyan-fill', '#364c78'), stroke: v('--fc-cyan-stroke', '#7cc5f8'), text: v('--fc-cyan-text', '#d6eeff') },
+          comment:  { fill: v('--bg-workspace', '#232645'), stroke: v('--border-soft', '#9aa3d1'), text: v('--text-soft', '#c8cef0') },
+          line:     v('--fc-arrow', '#cfd4f0'),
+          junction: v('--fc-bg', '#2b2f57'),
+          trueLabel: v('--fc-true-label', '#66d490'),
+          falseLabel: v('--fc-false-label', '#ff9cb5')
+        };
+      }
+
+      // =======================================================================
+      // 3. STATO GLOBALE STUDIO AI
+      // =======================================================================
+      let activeCategory = "all";
+      let searchTerm = "";
+      let lastTrigger = null;
+      let lastGenTrigger = null;
+
+      let currentAST = null;
+      let currentDiagramTheme = 'chromagram';
+      let currentPseudoText = '';
+
+      // Pan & Zoom state
+      let panX = 0;
+      let panY = 0;
+      let scale = 1;
+      let isDragging = false;
+      let dragStartX = 0;
+      let dragStartY = 0;
+      let lastBounds = { width: 420, height: 540 };
+
+      // Simulator state
+      let simStepMode = false;
+      let simStepResolver = null;
+      let simInputResolver = null;
+      let simAbortController = null;
+      let simEnv = {};
+      let simTypes = {};
+      let simSteps = 0;
+      const MAX_SIM_STEPS = 2000;
+
+      // =======================================================================
+      // 4. UTILITY
+      // =======================================================================
+      function escapeHTML(str) {
+        return String(str == null ? '' : str)
+          .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+      }
+
+      function escapeXML(str) {
+        return String(str == null ? '' : str)
+          .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;').replace(/'/g, '&apos;');
+      }
+
+      function normalizeAccents(str) {
+        return String(str || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+      }
+
+      function sanitizeFilename(name) {
+        return (name || 'flowchart').toLowerCase().replace(/[^a-z0-9]+/gi, '_').replace(/^_|_$/g, '') || 'flowchart';
+      }
+
+      function assignNodeIds(nodes, prefix) {
+        if (!Array.isArray(nodes)) return;
+        const p = prefix || 'n';
+        nodes.forEach(function (node, idx) {
+          node._id = p + '_' + idx;
+          if (node.trueBranch) assignNodeIds(node.trueBranch, node._id + '_t');
+          if (node.falseBranch) assignNodeIds(node.falseBranch, node._id + '_f');
+          if (node.body) assignNodeIds(node.body, node._id + '_b');
+        });
+      }
+
+      // =======================================================================
+      // 5. MOTORE IBRIDO: GEMINI API (7s TIMEOUT) + NLP LOCALE COMPLETO (22+ SCHEMI)
+      // =======================================================================
+      async function fetchWithTimeout(url, payload, timeoutMs) {
+        const controller = new AbortController();
+        const timer = setTimeout(function () { controller.abort(); }, timeoutMs || 7000);
+        try {
+          const response = await fetch(url, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload),
+            signal: controller.signal
           });
+          clearTimeout(timer);
+          if (!response.ok) throw new Error('HTTP ' + response.status);
+          return await response.json();
+        } catch (err) {
+          clearTimeout(timer);
+          throw err;
+        }
+      }
 
-        groupsRoot.appendChild(section);
-      });
-    }
+      async function generateFlowchartHybrid() {
+        const inputEl = document.getElementById('problemInput');
+        const promptText = inputEl.value.trim();
+        const summaryEl = document.getElementById('genSummaryText');
+        const badgeEl = document.getElementById('engineBadge');
+        const btn = document.getElementById('generateFlowBtn');
+        const btnText = document.getElementById('generateFlowBtnText');
 
-    function applyFilters() {
-      let visibleCardsCount = 0;
-
-      document.querySelectorAll(".group-block").forEach(section => {
-        const matchesCat = activeCategory === "all" || section.dataset.category === activeCategory;
-        if (!matchesCat) {
-          section.classList.add("hidden");
+        if (!promptText) {
+          summaryEl.innerHTML = 'Inserisci prima una breve descrizione del problema nella casella di testo.';
+          inputEl.focus();
           return;
         }
 
-        let sectionVisibleCards = 0;
-        section.querySelectorAll(".tool-btn").forEach(card => {
-          const matchesQuery = !searchTerm || card.dataset.search.includes(searchTerm);
-          if (matchesQuery) {
-            card.classList.remove("hidden-by-search");
-            sectionVisibleCards++;
-            visibleCardsCount++;
+        btn.disabled = true;
+        btnText.textContent = 'Generazione...';
+        summaryEl.innerHTML = 'Analisi del problema in corso...';
+
+        const systemPrompt = [
+          'Sei un esperto di Flowgorithm. Converti il problema in italiano in un oggetto JSON valido che rappresenta un AST Flowgorithm.',
+          'REGOLE:',
+          '1. Dichiara SEMPRE tutte le variabili usate (anche i contatori For) con nodi "declare".',
+          '2. Tipi ammessi: "Integer", "Real", "String", "Boolean".',
+          '3. Usa "&" per concatenare stringhe, MAI "+".',
+          '4. Le stringhe letterali in Output devono avere i doppi apici.',
+          'Restituisci SOLO JSON con struttura: { "title": "...", "explanation": "...", "body": [ ... ] }.',
+          'Tipi di nodo: declare(varType,name,isArray,arraySize), output(expression), input(variable), assign(variable,expression), if(condition,trueBranch,falseBranch), while(condition,body), do(condition,body), for(variable,start,end,step,direction,body), comment(text).'
+        ].join('\n');
+
+        const apiKey = '';
+        const apiUrl = 'https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=' + apiKey;
+        const payload = {
+          contents: [{ parts: [{ text: 'Crea il diagramma Flowgorithm per: ' + promptText }] }],
+          systemInstruction: { parts: [{ text: systemPrompt }] },
+          generationConfig: { responseMimeType: 'application/json', temperature: 0.2 }
+        };
+
+        try {
+          const result = await fetchWithTimeout(apiUrl, payload, 7000);
+          const rawText = result && result.candidates && result.candidates[0] &&
+            result.candidates[0].content && result.candidates[0].content.parts &&
+            result.candidates[0].content.parts[0] && result.candidates[0].content.parts[0].text;
+          if (!rawText) throw new Error('Risposta vuota');
+
+          const cleaned = rawText.replace(/^```json\s*/i, '').replace(/```\s*$/i, '').trim();
+          const parsed = JSON.parse(cleaned);
+          if (!parsed || !Array.isArray(parsed.body) || parsed.body.length === 0) {
+            throw new Error('AST non valido');
+          }
+
+          loadStudioAST(parsed, 'AI (Gemini)');
+          badgeEl.textContent = 'AI (Gemini)';
+          badgeEl.classList.add('ai-mode');
+        } catch (err) {
+          const localAST = parseProblemLocalNLP(promptText);
+          loadStudioAST(localAST, 'Motore Locale');
+          badgeEl.textContent = 'Motore Locale';
+          badgeEl.classList.remove('ai-mode');
+        } finally {
+          btn.disabled = false;
+          btnText.textContent = 'Genera Flowchart';
+        }
+      }
+
+      // Helper per costruire nodi AST
+      function nDecl(name, varType) { return { type: 'declare', name: name, varType: varType || 'Real', isArray: false }; }
+      function nIn(variable) { return { type: 'input', variable: variable }; }
+      function nOut(expression) { return { type: 'output', expression: expression }; }
+      function nAss(variable, expression) { return { type: 'assign', variable: variable, expression: expression }; }
+      function nIf(condition, trueBranch, falseBranch) { return { type: 'if', condition: condition, trueBranch: trueBranch || [], falseBranch: falseBranch || [] }; }
+      function nWhile(condition, body) { return { type: 'while', condition: condition, body: body || [] }; }
+      function nFor(variable, start, end, step, direction, body) {
+        return { type: 'for', variable: variable, start: String(start), end: String(end), step: String(step || '1'), direction: direction || 'inc', body: body || [] };
+      }
+
+      function parseItalianCount(text, fallback) {
+        const t = normalizeAccents(text);
+        const wordMap = { due: 2, tre: 3, quattro: 4, cinque: 5, sei: 6, sette: 7, otto: 8, nove: 9, dieci: 10 };
+        const m = t.match(/\b(\d{1,2})\b/);
+        if (m) {
+          const n = parseInt(m[1], 10);
+          if (n >= 1 && n <= 20) return n;
+        }
+        for (const k in wordMap) {
+          if (new RegExp('\\b' + k + '\\b').test(t)) return wordMap[k];
+        }
+        return fallback;
+      }
+
+      function sanitizeVarName(raw) {
+        const stop = { il:1, lo:1, la:1, i:1, gli:1, le:1, un:1, uno:1, una:1, del:1, dello:1, della:1, al:1, alla:1, di:1, da:1, in:1, con:1, per:1, utente:1, tastiera:1, valore:1, dato:1, inserisci:1, chiedi:1, leggi:1, poi:1, e:1 };
+        const parts = normalizeAccents(raw).replace(/['’`]/g, ' ').replace(/[^a-z0-9\s_]/g, ' ').trim().split(/\s+/).filter(function (w) { return w && !stop[w]; });
+        let name = parts.length ? parts[0] : 'x';
+        if (/^\d/.test(name)) name = 'v' + name;
+        return name;
+      }
+
+      // Motore NLP Locale in Italiano (22+ schemi algoritmici)
+      function parseProblemLocalNLP(rawText) {
+        const clean = rawText.replace(/\s+/g, ' ').trim();
+        const t = normalizeAccents(clean);
+
+        // 1. Pari o dispari
+        if (/\bpari\b/.test(t) && /\bdispari\b/.test(t)) {
+          return {
+            title: 'Pari o Dispari',
+            body: [
+              nDecl('numero', 'Integer'),
+              nOut('"Inserisci un numero intero:"'),
+              nIn('numero'),
+              nIf('numero % 2 == 0', [nOut('"Il numero " & numero & " è PARI"')], [nOut('"Il numero " & numero & " è DISPARI"')])
+            ]
+          };
+        }
+
+        // 2. Anno bisestile
+        if (/\bbisestil/.test(t)) {
+          return {
+            title: 'Verifica Anno Bisestile',
+            body: [
+              nDecl('anno', 'Integer'),
+              nOut('"Inserisci un anno:"'),
+              nIn('anno'),
+              nIf('((anno % 4 == 0) And (anno % 100 != 0)) Or (anno % 400 == 0)', [nOut('"Anno bisestile"')], [nOut('"Anno non bisestile"')])
+            ]
+          };
+        }
+
+        // 3. Maggiorenne / Minorenne
+        if (/\bmaggiorenne\b|\bminorenne\b/.test(t)) {
+          return {
+            title: 'Controllo Maggiore Età',
+            body: [
+              nDecl('eta', 'Integer'),
+              nOut('"Inserisci l\'età:"'),
+              nIn('eta'),
+              nIf('eta >= 18', [nOut('"Maggiorenne"')], [nOut('"Minorenne"')])
+            ]
+          };
+        }
+
+        // 4. Positivo, negativo o zero
+        if (/\bpositiv/.test(t) && /\bnegativ/.test(t)) {
+          const hasZero = /\bzero\b|\bnullo\b/.test(t);
+          return {
+            title: hasZero ? 'Positivo, Negativo o Zero' : 'Positivo o Negativo',
+            body: [
+              nDecl('numero', 'Real'),
+              nOut('"Inserisci un numero:"'),
+              nIn('numero'),
+              nIf('numero > 0',
+                [nOut('"Positivo"')],
+                hasZero ? [nIf('numero < 0', [nOut('"Negativo"')], [nOut('"Zero"')])] : [nOut('"Negativo o zero"')]
+              )
+            ]
+          };
+        }
+
+        // 5. Valore assoluto
+        if (/valore\s+assoluto/.test(t)) {
+          return {
+            title: 'Valore Assoluto',
+            body: [
+              nDecl('numero', 'Real'),
+              nOut('"Inserisci un numero:"'),
+              nIn('numero'),
+              nIf('numero < 0', [nAss('numero', '-numero')], []),
+              nOut('"Valore assoluto: " & numero')
+            ]
+          };
+        }
+
+        // 6. Tabellina (For)
+        if (/\btabellin/.test(t)) {
+          const lm = t.match(/fino\s+a\s+(\d{1,3})/);
+          const limit = lm ? parseInt(lm[1], 10) : 10;
+          return {
+            title: 'Tabellina (1..' + limit + ')',
+            body: [
+              nDecl('n', 'Integer'),
+              nDecl('i', 'Integer'),
+              nOut('"Inserisci il numero della tabellina:"'),
+              nIn('n'),
+              nFor('i', 1, limit, 1, 'inc', [
+                nOut('n & " x " & i & " = " & (n * i)')
+              ])
+            ]
+          };
+        }
+
+        // 7. Fattoriale (For)
+        if (/\bfattorial/.test(t)) {
+          return {
+            title: 'Fattoriale (Ciclo For)',
+            body: [
+              nDecl('n', 'Integer'),
+              nDecl('i', 'Integer'),
+              nDecl('fatt', 'Integer'),
+              nOut('"Inserisci un numero intero >= 0:"'),
+              nIn('n'),
+              nAss('fatt', '1'),
+              nFor('i', 1, 'n', 1, 'inc', [
+                nAss('fatt', 'fatt * i')
+              ]),
+              nOut('"Il fattoriale di " & n & " è " & fatt')
+            ]
+          };
+        }
+
+        // 8. Numero primo
+        if (/\bprimo\b|\bprimi\b/.test(t)) {
+          return {
+            title: 'Verifica Numero Primo',
+            body: [
+              nDecl('n', 'Integer'),
+              nDecl('i', 'Integer'),
+              nDecl('isPrimo', 'Boolean'),
+              nOut('"Inserisci un numero intero > 1:"'),
+              nIn('n'),
+              nAss('isPrimo', 'n > 1'),
+              nFor('i', 2, 'n - 1', 1, 'inc', [
+                nIf('n % i == 0', [nAss('isPrimo', 'False')], [])
+              ]),
+              nIf('isPrimo', [nOut('n & " è un numero PRIMO"')], [nOut('n & " NON è un numero primo"')])
+            ]
+          };
+        }
+
+        // 9. Media fino a 0 (While sentinella)
+        if (/(media|somma)/.test(t) && /(fino a 0|while|zero|sentinella)/.test(t)) {
+          return {
+            title: 'Media fino a 0 (Ciclo While)',
+            body: [
+              nDecl('num', 'Real'),
+              nDecl('somma', 'Real'),
+              nDecl('cont', 'Integer'),
+              nAss('somma', '0'),
+              nAss('cont', '0'),
+              nOut('"Inserisci un numero (0 per terminare):"'),
+              nIn('num'),
+              nWhile('num != 0', [
+                nAss('somma', 'somma + num'),
+                nAss('cont', 'cont + 1'),
+                nOut('"Inserisci il prossimo numero (0 per terminare):"'),
+                nIn('num')
+              ]),
+              nIf('cont > 0', [nOut('"La media è: " & ToFixed(somma / cont, 2)')], [nOut('"Nessun numero inserito."')])
+            ]
+          };
+        }
+
+        // 10. Somma dei primi N numeri
+        if (/somma\s+(dei\s+primi|da\s+1\s+a|fino\s+a)/.test(t)) {
+          return {
+            title: 'Somma dei Primi N Numeri',
+            body: [
+              nDecl('n', 'Integer'),
+              nDecl('i', 'Integer'),
+              nDecl('somma', 'Integer'),
+              nOut('"Inserisci N:"'),
+              nIn('n'),
+              nAss('somma', '0'),
+              nFor('i', 1, 'n', 1, 'inc', [nAss('somma', 'somma + i')]),
+              nOut('"Somma totale: " & somma')
+            ]
+          };
+        }
+
+        // 11. Conteggio da 1 a N
+        if (/(stampa|conta|visualizza|scrivi).*(da\s+1\s+a|fino\s+a\s+n)/.test(t)) {
+          const lm = t.match(/fino\s+a\s+(\d{1,3})|da\s+1\s+a\s+(\d{1,3})/);
+          const limit = lm ? (lm[1] || lm[2]) : 'n';
+          const body = limit === 'n'
+            ? [nDecl('n', 'Integer'), nDecl('i', 'Integer'), nOut('"Inserisci N:"'), nIn('n'), nFor('i', 1, 'n', 1, 'inc', [nOut('i')])]
+            : [nDecl('i', 'Integer'), nFor('i', 1, limit, 1, 'inc', [nOut('i')])];
+          return { title: 'Conteggio da 1 a ' + limit, body: body };
+        }
+
+        // 12. Media di 2..5 voti/numeri
+        if (/\bmedia\b/.test(t)) {
+          const isVoti = /\bvot[oi]\b|\bpromoss|\bbocciat|\bsufficien/.test(t);
+          const askCheck = /\bpromoss|\bbocciat|\bsufficien|\besito/.test(t);
+          const count = Math.min(Math.max(parseItalianCount(t, 2), 2), 5);
+          const prefix = isVoti ? 'voto' : 'num';
+          const vars = [];
+          const body = [];
+          for (let i = 1; i <= count; i++) {
+            vars.push(prefix + i);
+            body.push(nDecl(prefix + i, 'Real'));
+          }
+          body.push(nDecl('media', 'Real'));
+          vars.forEach(function (v, idx) {
+            body.push(nOut('"Inserisci ' + (isVoti ? 'voto ' : 'numero ') + (idx + 1) + ':"'));
+            body.push(nIn(v));
+          });
+          body.push(nAss('media', '(' + vars.join(' + ') + ') / ' + count));
+          body.push(nOut('"Media: " & ToFixed(media, 2)'));
+          if (askCheck) {
+            body.push(nIf('media >= 6', [nOut('"Promosso"')], [nOut('"Bocciato"')]));
+          }
+          return { title: 'Media di ' + count + (isVoti ? ' Voti' : ' Numeri'), body: body };
+        }
+
+        // 13. Massimo tra N numeri
+        if (/\b(n|quanti|sequenza|lista)\b/.test(t) && /(massim|maggior|minim|minor)/.test(t)) {
+          const isMin = /(minim|minor)/.test(t);
+          const op = isMin ? '<' : '>';
+          const lbl = isMin ? 'minimo' : 'massimo';
+          return {
+            title: (isMin ? 'Minimo' : 'Massimo') + ' tra N Numeri',
+            body: [
+              nDecl('n', 'Integer'),
+              nDecl('i', 'Integer'),
+              nDecl('valore', 'Real'),
+              nDecl(lbl, 'Real'),
+              nOut('"Quanti numeri vuoi inserire?"'),
+              nIn('n'),
+              nIf('n > 0', [
+                nOut('"Inserisci il numero 1:"'),
+                nIn(lbl),
+                nFor('i', 2, 'n', 1, 'inc', [
+                  nOut('"Inserisci il numero " & i & ":"'),
+                  nIn('valore'),
+                  nIf('valore ' + op + ' ' + lbl, [nAss(lbl, 'valore')], [])
+                ]),
+                nOut('"Il valore ' + lbl + ' è: " & ' + lbl)
+              ], [
+                nOut('"Inserisci un N maggiore di 0."')
+              ])
+            ]
+          };
+        }
+
+        // 14. Maggiore / Minore di 2 o 3 numeri
+        if (/(massim|maggior|piu grande|minim|minor|piu piccolo)/.test(t)) {
+          const isMin = /(minim|minor|piu piccolo)/.test(t);
+          const op = isMin ? '<' : '>';
+          const lbl = isMin ? 'minore' : 'maggiore';
+          if (/\b(3|tre)\b/.test(t)) {
+            return {
+              title: (isMin ? 'Minore' : 'Maggiore') + ' di Tre Numeri',
+              body: [
+                nDecl('a', 'Real'), nDecl('b', 'Real'), nDecl('c', 'Real'), nDecl('ris', 'Real'),
+                nOut('"Inserisci il primo numero:"'), nIn('a'),
+                nOut('"Inserisci il secondo numero:"'), nIn('b'),
+                nOut('"Inserisci il terzo numero:"'), nIn('c'),
+                nAss('ris', 'a'),
+                nIf('b ' + op + ' ris', [nAss('ris', 'b')], []),
+                nIf('c ' + op + ' ris', [nAss('ris', 'c')], []),
+                nOut('"Il ' + lbl + ' è: " & ris')
+              ]
+            };
+          }
+          return {
+            title: (isMin ? 'Minore' : 'Maggiore') + ' di Due Numeri',
+            body: [
+              nDecl('a', 'Real'), nDecl('b', 'Real'),
+              nOut('"Inserisci il primo numero:"'), nIn('a'),
+              nOut('"Inserisci il secondo numero:"'), nIn('b'),
+              nIf('a ' + op + ' b',
+                [nOut('"Il ' + lbl + ' è: " & a')],
+                [nIf('b ' + op + ' a',
+                  [nOut('"Il ' + lbl + ' è: " & b')],
+                  [nOut('"I due numeri sono uguali (" & a & ")"')]
+                )]
+              )
+            ]
+          };
+        }
+
+        // 15. Geometria (Cerchio, Rettangolo, Triangolo, Quadrato, Pitagora)
+        if (/\bcerchio\b|\bcirconferenza\b|\braggio\b/.test(t)) {
+          return {
+            title: 'Area e Circonferenza del Cerchio',
+            body: [
+              nDecl('raggio', 'Real'), nDecl('area', 'Real'), nDecl('circonferenza', 'Real'),
+              nOut('"Inserisci il raggio del cerchio:"'), nIn('raggio'),
+              nIf('raggio > 0', [
+                nAss('area', 'Pi * raggio ^ 2'),
+                nAss('circonferenza', '2 * Pi * raggio'),
+                nOut('"Area: " & ToFixed(area, 2)'),
+                nOut('"Circonferenza: " & ToFixed(circonferenza, 2)')
+              ], [
+                nOut('"Errore: il raggio deve essere positivo!"')
+              ])
+            ]
+          };
+        }
+        if (/\brettangolo\b/.test(t)) {
+          return {
+            title: 'Area e Perimetro del Rettangolo',
+            body: [
+              nDecl('base', 'Real'), nDecl('altezza', 'Real'), nDecl('area', 'Real'), nDecl('perimetro', 'Real'),
+              nOut('"Inserisci la base:"'), nIn('base'),
+              nOut('"Inserisci l\'altezza:"'), nIn('altezza'),
+              nAss('area', 'base * altezza'),
+              nAss('perimetro', '2 * (base + altezza)'),
+              nOut('"Area: " & area & " - Perimetro: " & perimetro')
+            ]
+          };
+        }
+        if (/\btriangolo\b/.test(t)) {
+          return {
+            title: 'Area del Triangolo',
+            body: [
+              nDecl('base', 'Real'), nDecl('altezza', 'Real'), nDecl('area', 'Real'),
+              nOut('"Inserisci la base:"'), nIn('base'),
+              nOut('"Inserisci l\'altezza:"'), nIn('altezza'),
+              nAss('area', '(base * altezza) / 2'),
+              nOut('"Area: " & area')
+            ]
+          };
+        }
+        if (/\bquadrato\b/.test(t)) {
+          return {
+            title: 'Area e Perimetro del Quadrato',
+            body: [
+              nDecl('lato', 'Real'), nDecl('area', 'Real'), nDecl('perimetro', 'Real'),
+              nOut('"Inserisci il lato:"'), nIn('lato'),
+              nAss('area', 'lato ^ 2'),
+              nAss('perimetro', 'lato * 4'),
+              nOut('"Area: " & area & " - Perimetro: " & perimetro')
+            ]
+          };
+        }
+        if (/\bpitagora\b|\bipotenusa\b/.test(t)) {
+          return {
+            title: 'Teorema di Pitagora',
+            body: [
+              nDecl('cateto1', 'Real'), nDecl('cateto2', 'Real'), nDecl('ipotenusa', 'Real'),
+              nOut('"Inserisci il primo cateto:"'), nIn('cateto1'),
+              nOut('"Inserisci il secondo cateto:"'), nIn('cateto2'),
+              nAss('ipotenusa', 'Sqrt(cateto1 ^ 2 + cateto2 ^ 2)'),
+              nOut('"Ipotenusa: " & ToFixed(ipotenusa, 2)')
+            ]
+          };
+        }
+
+        // 16. Sconto / IVA
+        if (/\bsconto\b/.test(t)) {
+          return {
+            title: 'Calcolo Prezzo Scontato',
+            body: [
+              nDecl('prezzo', 'Real'), nDecl('sconto', 'Real'), nDecl('prezzoFinale', 'Real'),
+              nOut('"Inserisci il prezzo iniziale:"'), nIn('prezzo'),
+              nOut('"Inserisci la percentuale di sconto:"'), nIn('sconto'),
+              nAss('prezzoFinale', 'prezzo - (prezzo * sconto / 100)'),
+              nOut('"Prezzo finale: " & ToFixed(prezzoFinale, 2)')
+            ]
+          };
+        }
+        if (/\biva\b/.test(t)) {
+          return {
+            title: 'Calcolo Prezzo con IVA',
+            body: [
+              nDecl('prezzo', 'Real'), nDecl('aliquota', 'Real'), nDecl('totale', 'Real'),
+              nOut('"Inserisci il prezzo netto:"'), nIn('prezzo'),
+              nOut('"Inserisci aliquota IVA (%):"'), nIn('aliquota'),
+              nAss('totale', 'prezzo + (prezzo * aliquota / 100)'),
+              nOut('"Totale con IVA: " & ToFixed(totale, 2)')
+            ]
+          };
+        }
+
+        // 17. Celsius <-> Fahrenheit
+        if (/\bcelsius\b|\bfahrenheit\b|\btemperatura\b/.test(t)) {
+          const fToC = /fahrenheit.*celsius/.test(t);
+          return {
+            title: fToC ? 'Fahrenheit -> Celsius' : 'Celsius -> Fahrenheit',
+            body: [
+              nDecl('tIn', 'Real'), nDecl('tOut', 'Real'),
+              nOut(fToC ? '"Inserisci Fahrenheit:"' : '"Inserisci Celsius:"'), nIn('tIn'),
+              nAss('tOut', fToC ? '(tIn - 32) * 5 / 9' : '(tIn * 9 / 5) + 32'),
+              nOut((fToC ? '"Celsius: "' : '"Fahrenheit: "') + ' & ToFixed(tOut, 2)')
+            ]
+          };
+        }
+
+        // 18. IMC / BMI
+        if (/\bimc\b|\bbmi\b|massa\s+corporea/.test(t)) {
+          return {
+            title: 'Indice di Massa Corporea (IMC)',
+            body: [
+              nDecl('peso', 'Real'), nDecl('altezza', 'Real'), nDecl('imc', 'Real'),
+              nOut('"Inserisci peso (kg):"'), nIn('peso'),
+              nOut('"Inserisci altezza (m):"'), nIn('altezza'),
+              nAss('imc', 'peso / (altezza ^ 2)'),
+              nOut('"IMC: " & ToFixed(imc, 2)')
+            ]
+          };
+        }
+
+        // 19. Multiplo
+        if (/\bmultipl/.test(t)) {
+          return {
+            title: 'Verifica Multiplo',
+            body: [
+              nDecl('a', 'Integer'), nDecl('b', 'Integer'),
+              nOut('"Inserisci A:"'), nIn('a'),
+              nOut('"Inserisci B:"'), nIn('b'),
+              nIf('b != 0', [
+                nIf('a % b == 0', [nOut('a & " è multiplo di " & b')], [nOut('a & " non è multiplo di " & b')])
+              ], [nOut('"Errore: divisore nullo"')])
+            ]
+          };
+        }
+
+        // 20. Scambio / Swap
+        if (/\bscambi|\bswap\b/.test(t)) {
+          return {
+            title: 'Scambio di Due Variabili',
+            body: [
+              nDecl('a', 'Real'), nDecl('b', 'Real'), nDecl('temp', 'Real'),
+              nOut('"Inserisci a:"'), nIn('a'),
+              nOut('"Inserisci b:"'), nIn('b'),
+              nAss('temp', 'a'), nAss('a', 'b'), nAss('b', 'temp'),
+              nOut('"Dopo lo scambio: a = " & a & ", b = " & b')
+            ]
+          };
+        }
+
+        // 21. Password / PIN
+        if (/\bpassword\b|\bpin\b/.test(t)) {
+          const isPin = /\bpin\b/.test(t);
+          const vn = isPin ? 'pin' : 'password';
+          return {
+            title: 'Verifica ' + (isPin ? 'PIN' : 'Password'),
+            body: [
+              nDecl(vn, isPin ? 'Integer' : 'String'),
+              nOut('"Inserisci ' + vn + ':"'), nIn(vn),
+              nIf(vn + ' == ' + (isPin ? '1234' : '"segreta"'), [nOut('"Accesso consentito"')], [nOut('"Accesso negato"')])
+            ]
+          };
+        }
+
+        // 22. Divisione con controllo zero
+        if (/\bdivisione\b|\bquoziente\b|\bdividi\b/.test(t)) {
+          return {
+            title: 'Divisione con Controllo Zero',
+            body: [
+              nDecl('a', 'Real'), nDecl('b', 'Real'), nDecl('q', 'Real'),
+              nOut('"Inserisci dividendo:"'), nIn('a'),
+              nOut('"Inserisci divisore:"'), nIn('b'),
+              nIf('b != 0', [nAss('q', 'a / b'), nOut('"Quoziente: " & q')], [nOut('"Errore: divisione per zero"')])
+            ]
+          };
+        }
+
+        // 23. Operazioni aritmetiche semplici
+        if (/\b(somma|differenza|sottrazione|prodotto|moltiplicazione)\b/.test(t)) {
+          const isDiff = /differenza|sottrazione/.test(t);
+          const isProd = /prodotto|moltiplicazione/.test(t);
+          const op = isDiff ? '-' : (isProd ? '*' : '+');
+          const resName = isDiff ? 'differenza' : (isProd ? 'prodotto' : 'somma');
+          return {
+            title: 'Calcolo ' + resName,
+            body: [
+              nDecl('a', 'Real'), nDecl('b', 'Real'), nDecl(resName, 'Real'),
+              nOut('"Inserisci il primo numero:"'), nIn('a'),
+              nOut('"Inserisci il secondo numero:"'), nIn('b'),
+              nAss(resName, 'a ' + op + ' b'),
+              nOut('"Risultato: " & ' + resName)
+            ]
+          };
+        }
+
+        // 24. Fallback generico
+        return {
+          title: 'Algoritmo Personalizzato',
+          body: [
+            { type: 'comment', text: clean.slice(0, 40) },
+            nDecl('dato', 'Real'),
+            nDecl('risultato', 'Real'),
+            nOut('"Inserisci il valore di ingresso:"'),
+            nIn('dato'),
+            nAss('risultato', 'dato'),
+            nOut('"Risultato: " & risultato')
+          ]
+        };
+      }
+
+      // =======================================================================
+      // 6. MOTORE DI LAYOUT RICORSIVO E RENDERING SVG (TUTTI I BLOCCHI FLOWGORITHM)
+      // =======================================================================
+      const LAYOUT = {
+        V_GAP: 26, NODE_H: 44, TERM_W: 112, TERM_H: 40,
+        MIN_W: 150, MAX_W: 265, DIAMOND_H: 66, HEX_H: 50,
+        BRANCH_H_GAP: 28, BRANCH_TOP_GAP: 24, BRANCH_BOT_GAP: 22,
+        LOOP_SIDE_GAP: 32, JUNCTION_R: 4.5, PADDING: 42
+      };
+      const SVG_NS = 'http://www.w3.org/2000/svg';
+
+      function svgEl(tag, attrs, textContent) {
+        const el = document.createElementNS(SVG_NS, tag);
+        if (attrs) {
+          Object.keys(attrs).forEach(function (k) { el.setAttribute(k, attrs[k]); });
+        }
+        if (textContent !== undefined && textContent !== null) el.textContent = textContent;
+        return el;
+      }
+
+      function formatNodeLabel(node) {
+        switch (node.type) {
+          case 'declare': return (node.varType || 'Integer') + ' ' + node.name + (node.isArray ? '[' + (node.arraySize || '') + ']' : '');
+          case 'input':   return 'Input ' + node.variable;
+          case 'output':  return 'Output ' + node.expression;
+          case 'assign':  return node.variable + ' = ' + node.expression;
+          case 'if':      return String(node.condition || '');
+          case 'while':   return 'While ' + node.condition;
+          case 'do':      return 'Do (' + node.condition + ')';
+          case 'for':     return node.variable + ' = ' + node.start + ' to ' + node.end + (node.step && node.step !== '1' ? ' step ' + node.step : '');
+          case 'comment': return '// ' + (node.text || '');
+          default:        return String(node.type || '');
+        }
+      }
+
+      function estimateW(text, minW, maxW) {
+        return Math.max(minW || LAYOUT.MIN_W, Math.min(maxW || LAYOUT.MAX_W, Math.ceil(String(text).length * 7.2) + 38));
+      }
+
+      function trunc(text, max) {
+        const s = String(text == null ? '' : text);
+        return s.length > (max || 32) ? s.slice(0, (max || 32) - 1) + '…' : s;
+      }
+
+      function measureNode(node) {
+        const label = formatNodeLabel(node);
+        if (node.type === 'declare' || node.type === 'input' || node.type === 'output' || node.type === 'assign' || node.type === 'comment') {
+          const w = estimateW(label, 145, 265) + ((node.type === 'input' || node.type === 'output') ? 16 : 0);
+          return { node: node, label: label, boxW: w, boxH: LAYOUT.NODE_H, leftExtent: w / 2, rightExtent: w / 2, height: LAYOUT.NODE_H };
+        }
+        if (node.type === 'if') {
+          const dW = estimateW(label, 140, 225) + 34;
+          const dH = LAYOUT.DIAMOND_H;
+          const falseM = measureBlock(node.falseBranch || []);
+          const trueM = measureBlock(node.trueBranch || []);
+          const falseOffset = Math.max(dW / 2 + 24, falseM.rightExtent + LAYOUT.BRANCH_H_GAP);
+          const trueOffset = Math.max(dW / 2 + 24, trueM.leftExtent + LAYOUT.BRANCH_H_GAP);
+          const maxBranchH = Math.max(falseM.height, trueM.height, 24);
+          const totalH = dH + LAYOUT.BRANCH_TOP_GAP + maxBranchH + LAYOUT.BRANCH_BOT_GAP + LAYOUT.JUNCTION_R * 2;
+          return {
+            node: node, label: label, dW: dW, dH: dH, falseM: falseM, trueM: trueM,
+            falseOffset: falseOffset, trueOffset: trueOffset, maxBranchH: maxBranchH,
+            leftExtent: falseOffset + Math.max(falseM.leftExtent, 18),
+            rightExtent: trueOffset + Math.max(trueM.rightExtent, 18),
+            height: totalH
+          };
+        }
+        if (node.type === 'while' || node.type === 'for') {
+          const hexW = estimateW(label, 150, 245) + 28;
+          const hexH = LAYOUT.HEX_H;
+          const bodyM = measureBlock(node.body || []);
+          const topEntryGap = 18;
+          const bodyCenterOffset = Math.max(hexW / 2 + 32, bodyM.leftExtent + LAYOUT.LOOP_SIDE_GAP);
+          const returnXOffset = bodyCenterOffset + Math.max(bodyM.rightExtent, 22) + 24;
+          const bodyTopGap = 20;
+          const bodyBotGap = 20;
+          const totalH = topEntryGap + hexH + Math.max(bodyM.height + bodyTopGap + bodyBotGap - hexH / 2, 44);
+          return {
+            node: node, label: label, hexW: hexW, hexH: hexH, bodyM: bodyM,
+            topEntryGap: topEntryGap, bodyCenterOffset: bodyCenterOffset,
+            returnXOffset: returnXOffset, bodyTopGap: bodyTopGap, bodyBotGap: bodyBotGap,
+            leftExtent: hexW / 2 + 12, rightExtent: returnXOffset + 12, height: totalH
+          };
+        }
+        if (node.type === 'do') {
+          const hexW = estimateW(label, 150, 245) + 28;
+          const hexH = LAYOUT.HEX_H;
+          const bodyM = measureBlock(node.body || []);
+          const topJunctionSpace = LAYOUT.JUNCTION_R * 2 + 16;
+          const bodyToHexGap = 22;
+          const returnXOffset = Math.max(hexW / 2 + 28, bodyM.rightExtent + 28);
+          const totalH = topJunctionSpace + bodyM.height + bodyToHexGap + hexH;
+          return {
+            node: node, label: label, hexW: hexW, hexH: hexH, bodyM: bodyM,
+            topJunctionSpace: topJunctionSpace, bodyToHexGap: bodyToHexGap, returnXOffset: returnXOffset,
+            leftExtent: Math.max(hexW / 2, bodyM.leftExtent) + 12,
+            rightExtent: returnXOffset + 12, height: totalH
+          };
+        }
+        return { node: node, label: label, boxW: 140, boxH: 40, leftExtent: 70, rightExtent: 70, height: 40 };
+      }
+
+      function measureBlock(nodes) {
+        if (!nodes || nodes.length === 0) return { items: [], leftExtent: 16, rightExtent: 16, height: 20 };
+        const items = nodes.map(measureNode);
+        let leftExtent = 0, rightExtent = 0, height = 0;
+        items.forEach(function (m, idx) {
+          leftExtent = Math.max(leftExtent, m.leftExtent);
+          rightExtent = Math.max(rightExtent, m.rightExtent);
+          height += m.height + (idx > 0 ? LAYOUT.V_GAP : 0);
+        });
+        return { items: items, leftExtent: leftExtent, rightExtent: rightExtent, height: height };
+      }
+
+      function drawArrow(g, d, color, hasArrow) {
+        const attrs = { d: d, fill: 'none', stroke: color, 'stroke-width': '1.8', 'stroke-linejoin': 'round' };
+        if (hasArrow) attrs['marker-end'] = 'url(#studioArrow)';
+        g.appendChild(svgEl('path', attrs));
+      }
+
+      function drawTerminal(g, cx, y, label, pal) {
+        const w = LAYOUT.TERM_W, h = LAYOUT.TERM_H;
+        const grp = svgEl('g');
+        grp.appendChild(svgEl('rect', { x: cx - w / 2, y: y, width: w, height: h, rx: h / 2, ry: h / 2, fill: pal.terminal.fill, stroke: pal.terminal.stroke, 'stroke-width': '2' }));
+        grp.appendChild(svgEl('text', { x: cx, y: y + h / 2 + 4.5, 'text-anchor': 'middle', 'font-size': '13', 'font-weight': '700', fill: pal.terminal.text }, label));
+        g.appendChild(grp);
+      }
+
+      function drawBlock(g, blockM, cx, startY, pal) {
+        let y = startY;
+        blockM.items.forEach(function (m, idx) {
+          if (idx > 0) drawArrow(g, 'M ' + cx + ' ' + (y - LAYOUT.V_GAP) + ' L ' + cx + ' ' + y, pal.line, true);
+          drawNode(g, m, cx, y, pal);
+          y += m.height + LAYOUT.V_GAP;
+        });
+      }
+
+      function drawNode(g, m, cx, y, pal) {
+        const n = m.node;
+        const label = trunc(m.label, 32);
+        const grpAttrs = n._id ? { 'data-node-id': n._id } : {};
+
+        if (n.type === 'declare') {
+          const x = cx - m.boxW / 2;
+          const grp = svgEl('g', grpAttrs);
+          grp.appendChild(svgEl('rect', { x: x, y: y, width: m.boxW, height: m.boxH, rx: 2, fill: pal.declare.fill, stroke: pal.declare.stroke, 'stroke-width': '1.8' }));
+          grp.appendChild(svgEl('line', { x1: x + 11, y1: y, x2: x + 11, y2: y + m.boxH, stroke: pal.declare.stroke, 'stroke-width': '1.4' }));
+          grp.appendChild(svgEl('line', { x1: x, y1: y + 9, x2: x + m.boxW, y2: y + 9, stroke: pal.declare.stroke, 'stroke-width': '1.4' }));
+          grp.appendChild(svgEl('text', { x: cx + 5, y: y + m.boxH / 2 + 7, 'text-anchor': 'middle', 'font-size': '12', 'font-weight': '600', fill: pal.declare.text }, label));
+          grp.appendChild(svgEl('title', null, m.label));
+          g.appendChild(grp);
+          return;
+        }
+        if (n.type === 'input' || n.type === 'output') {
+          const c = n.type === 'input' ? pal.input : pal.output;
+          const skew = 13, xL = cx - m.boxW / 2, xR = cx + m.boxW / 2;
+          const pts = (xL + skew) + ',' + y + ' ' + xR + ',' + y + ' ' + (xR - skew) + ',' + (y + m.boxH) + ' ' + xL + ',' + (y + m.boxH);
+          const grp = svgEl('g', grpAttrs);
+          grp.appendChild(svgEl('polygon', { points: pts, fill: c.fill, stroke: c.stroke, 'stroke-width': '1.8' }));
+          grp.appendChild(svgEl('text', { x: cx, y: y + m.boxH / 2 + 4.5, 'text-anchor': 'middle', 'font-size': '12', 'font-weight': '600', fill: c.text }, label));
+          grp.appendChild(svgEl('title', null, m.label));
+          g.appendChild(grp);
+          return;
+        }
+        if (n.type === 'assign') {
+          const x = cx - m.boxW / 2;
+          const grp = svgEl('g', grpAttrs);
+          grp.appendChild(svgEl('rect', { x: x, y: y, width: m.boxW, height: m.boxH, rx: 2, fill: pal.assign.fill, stroke: pal.assign.stroke, 'stroke-width': '1.8' }));
+          grp.appendChild(svgEl('text', { x: cx, y: y + m.boxH / 2 + 4.5, 'text-anchor': 'middle', 'font-size': '12', 'font-weight': '600', fill: pal.assign.text }, label));
+          grp.appendChild(svgEl('title', null, m.label));
+          g.appendChild(grp);
+          return;
+        }
+        if (n.type === 'comment') {
+          const x = cx - m.boxW / 2;
+          const grp = svgEl('g', grpAttrs);
+          grp.appendChild(svgEl('rect', { x: x, y: y, width: m.boxW, height: m.boxH, rx: 5, fill: pal.comment.fill, stroke: pal.comment.stroke, 'stroke-width': '1.5', 'stroke-dasharray': '5 4' }));
+          grp.appendChild(svgEl('text', { x: cx, y: y + m.boxH / 2 + 4, 'text-anchor': 'middle', 'font-size': '11.5', 'font-style': 'italic', fill: pal.comment.text }, label));
+          g.appendChild(grp);
+          return;
+        }
+        if (n.type === 'if') {
+          const midY = y + m.dH / 2, botY = y + m.dH;
+          const pts = cx + ',' + y + ' ' + (cx + m.dW / 2) + ',' + midY + ' ' + cx + ',' + botY + ' ' + (cx - m.dW / 2) + ',' + midY;
+          const falseX = cx - m.falseOffset, trueX = cx + m.trueOffset;
+          const bStartY = botY + LAYOUT.BRANCH_TOP_GAP;
+          const jY = bStartY + m.maxBranchH + LAYOUT.BRANCH_BOT_GAP + LAYOUT.JUNCTION_R;
+
+          drawArrow(g, 'M ' + (cx - m.dW / 2) + ' ' + midY + ' L ' + falseX + ' ' + midY + ' L ' + falseX + ' ' + bStartY, pal.line, m.falseM.items.length > 0);
+          g.appendChild(svgEl('text', { x: cx - m.dW / 2 - 8, y: midY - 6, 'text-anchor': 'end', 'font-size': '11', 'font-weight': '700', fill: pal.falseLabel }, 'False'));
+
+          drawArrow(g, 'M ' + (cx + m.dW / 2) + ' ' + midY + ' L ' + trueX + ' ' + midY + ' L ' + trueX + ' ' + bStartY, pal.line, m.trueM.items.length > 0);
+          g.appendChild(svgEl('text', { x: cx + m.dW / 2 + 8, y: midY - 6, 'text-anchor': 'start', 'font-size': '11', 'font-weight': '700', fill: pal.trueLabel }, 'True'));
+
+          if (m.falseM.items.length > 0) drawBlock(g, m.falseM, falseX, bStartY, pal);
+          if (m.trueM.items.length > 0) drawBlock(g, m.trueM, trueX, bStartY, pal);
+
+          const fEndY = m.falseM.items.length > 0 ? bStartY + m.falseM.height : bStartY;
+          const tEndY = m.trueM.items.length > 0 ? bStartY + m.trueM.height : bStartY;
+          drawArrow(g, 'M ' + falseX + ' ' + fEndY + ' L ' + falseX + ' ' + jY + ' L ' + (cx - LAYOUT.JUNCTION_R) + ' ' + jY, pal.line, false);
+          drawArrow(g, 'M ' + trueX + ' ' + tEndY + ' L ' + trueX + ' ' + jY + ' L ' + (cx + LAYOUT.JUNCTION_R) + ' ' + jY, pal.line, false);
+          g.appendChild(svgEl('circle', { cx: cx, cy: jY, r: LAYOUT.JUNCTION_R, fill: pal.junction, stroke: pal.line, 'stroke-width': '1.8' }));
+
+          const grp = svgEl('g', grpAttrs);
+          grp.appendChild(svgEl('polygon', { points: pts, fill: pal.if.fill, stroke: pal.if.stroke, 'stroke-width': '1.8' }));
+          grp.appendChild(svgEl('text', { x: cx, y: midY + 4, 'text-anchor': 'middle', 'font-size': '11.5', 'font-weight': '700', fill: pal.if.text }, trunc(m.label, 24)));
+          grp.appendChild(svgEl('title', null, m.label));
+          g.appendChild(grp);
+          return;
+        }
+        if (n.type === 'while' || n.type === 'for') {
+          const hexY = y + m.topEntryGap, hexMidY = hexY + m.hexH / 2, hexBotY = hexY + m.hexH;
+          const slant = 15, xL = cx - m.hexW / 2, xR = cx + m.hexW / 2;
+          const pts = (xL + slant) + ',' + hexY + ' ' + (xR - slant) + ',' + hexY + ' ' + xR + ',' + hexMidY + ' ' + (xR - slant) + ',' + hexBotY + ' ' + (xL + slant) + ',' + hexBotY + ' ' + xL + ',' + hexMidY;
+
+          drawArrow(g, 'M ' + cx + ' ' + y + ' L ' + cx + ' ' + hexY, pal.line, true);
+          const bodyX = cx + m.bodyCenterOffset, bodyStartY = hexMidY + m.bodyTopGap, returnX = cx + m.returnXOffset;
+
+          drawArrow(g, 'M ' + xR + ' ' + hexMidY + ' L ' + bodyX + ' ' + hexMidY + ' L ' + bodyX + ' ' + bodyStartY, pal.line, m.bodyM.items.length > 0);
+          g.appendChild(svgEl('text', { x: xR + 8, y: hexMidY - 6, 'text-anchor': 'start', 'font-size': '11', 'font-weight': '700', fill: pal.trueLabel }, 'True'));
+
+          if (m.bodyM.items.length > 0) drawBlock(g, m.bodyM, bodyX, bodyStartY, pal);
+          const bodyEndY = m.bodyM.items.length > 0 ? bodyStartY + m.bodyM.height : bodyStartY;
+          const loopBackY = bodyEndY + m.bodyBotGap;
+          const entryJoinY = y + 5;
+          drawArrow(g, 'M ' + bodyX + ' ' + bodyEndY + ' L ' + bodyX + ' ' + loopBackY + ' L ' + returnX + ' ' + loopBackY + ' L ' + returnX + ' ' + entryJoinY + ' L ' + (cx + 2) + ' ' + entryJoinY, pal.line, true);
+
+          drawArrow(g, 'M ' + cx + ' ' + hexBotY + ' L ' + cx + ' ' + (y + m.height), pal.line, false);
+          g.appendChild(svgEl('text', { x: cx - 9, y: hexBotY + 14, 'text-anchor': 'end', 'font-size': '11', 'font-weight': '700', fill: pal.falseLabel }, 'False'));
+
+          const grp = svgEl('g', grpAttrs);
+          grp.appendChild(svgEl('polygon', { points: pts, fill: pal.loop.fill, stroke: pal.loop.stroke, 'stroke-width': '1.8' }));
+          grp.appendChild(svgEl('text', { x: cx, y: hexMidY + 4, 'text-anchor': 'middle', 'font-size': '11.5', 'font-weight': '700', fill: pal.loop.text }, trunc(m.label, 28)));
+          grp.appendChild(svgEl('title', null, m.label));
+          g.appendChild(grp);
+          return;
+        }
+        if (n.type === 'do') {
+          const jY = y + LAYOUT.JUNCTION_R, bodyStartY = y + m.topJunctionSpace, bodyEndY = bodyStartY + m.bodyM.height;
+          const hexY = bodyEndY + m.bodyToHexGap, hexMidY = hexY + m.hexH / 2, hexBotY = hexY + m.hexH;
+          const slant = 15, xL = cx - m.hexW / 2, xR = cx + m.hexW / 2;
+          const pts = (xL + slant) + ',' + hexY + ' ' + (xR - slant) + ',' + hexY + ' ' + xR + ',' + hexMidY + ' ' + (xR - slant) + ',' + hexBotY + ' ' + (xL + slant) + ',' + hexBotY + ' ' + xL + ',' + hexMidY;
+
+          g.appendChild(svgEl('circle', { cx: cx, cy: jY, r: LAYOUT.JUNCTION_R, fill: pal.junction, stroke: pal.line, 'stroke-width': '1.8' }));
+          drawArrow(g, 'M ' + cx + ' ' + (jY + LAYOUT.JUNCTION_R) + ' L ' + cx + ' ' + bodyStartY, pal.line, m.bodyM.items.length > 0);
+          if (m.bodyM.items.length > 0) drawBlock(g, m.bodyM, cx, bodyStartY, pal);
+          drawArrow(g, 'M ' + cx + ' ' + bodyEndY + ' L ' + cx + ' ' + hexY, pal.line, true);
+
+          const returnX = cx + m.returnXOffset;
+          drawArrow(g, 'M ' + xR + ' ' + hexMidY + ' L ' + returnX + ' ' + hexMidY + ' L ' + returnX + ' ' + jY + ' L ' + (cx + LAYOUT.JUNCTION_R + 2) + ' ' + jY, pal.line, true);
+          g.appendChild(svgEl('text', { x: xR + 8, y: hexMidY - 6, 'text-anchor': 'start', 'font-size': '11', 'font-weight': '700', fill: pal.trueLabel }, 'True'));
+          g.appendChild(svgEl('text', { x: cx - 9, y: hexBotY + 14, 'text-anchor': 'end', 'font-size': '11', 'font-weight': '700', fill: pal.falseLabel }, 'False'));
+
+          const grp = svgEl('g', grpAttrs);
+          grp.appendChild(svgEl('polygon', { points: pts, fill: pal.loop.fill, stroke: pal.loop.stroke, 'stroke-width': '1.8' }));
+          grp.appendChild(svgEl('text', { x: cx, y: hexMidY + 4, 'text-anchor': 'middle', 'font-size': '11.5', 'font-weight': '700', fill: pal.loop.text }, trunc(m.label, 28)));
+          g.appendChild(grp);
+        }
+      }
+
+      function renderStudioFlowchart(ast, autoFit) {
+        const pal = getDiagramPalette(currentDiagramTheme);
+        const vp = document.getElementById('studioViewport');
+        vp.style.backgroundColor = pal.bg;
+
+        const rootG = document.getElementById('studioPanZoomGroup');
+        rootG.innerHTML = '';
+
+        const arrowPath = document.querySelector('#studioArrow path');
+        if (arrowPath) arrowPath.setAttribute('fill', pal.line);
+
+        const bodyM = measureBlock(ast.body || []);
+        const leftExtent = Math.max(LAYOUT.TERM_W / 2, bodyM.leftExtent);
+        const rightExtent = Math.max(LAYOUT.TERM_W / 2, bodyM.rightExtent);
+
+        const totalW = leftExtent + rightExtent + LAYOUT.PADDING * 2;
+        const cx = LAYOUT.PADDING + leftExtent;
+        const y = LAYOUT.PADDING;
+
+        drawTerminal(rootG, cx, y, 'Main', pal);
+        const mainBotY = y + LAYOUT.TERM_H;
+        const bodyStartY = mainBotY + LAYOUT.V_GAP;
+        drawArrow(rootG, 'M ' + cx + ' ' + mainBotY + ' L ' + cx + ' ' + bodyStartY, pal.line, true);
+        if (bodyM.items.length > 0) drawBlock(rootG, bodyM, cx, bodyStartY, pal);
+
+        const endStartY = bodyStartY + bodyM.height + LAYOUT.V_GAP;
+        drawArrow(rootG, 'M ' + cx + ' ' + (bodyStartY + bodyM.height) + ' L ' + cx + ' ' + endStartY, pal.line, true);
+        drawTerminal(rootG, cx, endStartY, 'End', pal);
+
+        lastBounds = { width: totalW, height: endStartY + LAYOUT.TERM_H + LAYOUT.PADDING };
+        if (autoFit) resetZoomPan(); else applyZoomPan();
+      }
+
+      function applyZoomPan() {
+        document.getElementById('studioPanZoomGroup').setAttribute('transform', 'translate(' + panX + ',' + panY + ') scale(' + scale + ')');
+        document.getElementById('zoomReadout').textContent = Math.round(scale * 100) + '%';
+      }
+
+      function resetZoomPan() {
+        const vp = document.getElementById('studioViewport');
+        const vw = vp.clientWidth || 640;
+        const vh = vp.clientHeight || 460;
+        scale = Math.min(1.0, Math.max(0.35, Math.min((vw - 24) / lastBounds.width, (vh - 24) / lastBounds.height)));
+        panX = (vw - lastBounds.width * scale) / 2;
+        panY = Math.max(12, (vh - lastBounds.height * scale) / 2);
+        applyZoomPan();
+      }
+
+      function zoomBy(factor) {
+        const vp = document.getElementById('studioViewport');
+        const cx = vp.clientWidth / 2, cy = vp.clientHeight / 2;
+        const next = Math.min(2.5, Math.max(0.25, scale * factor));
+        const ratio = next / scale;
+        panX = cx - (cx - panX) * ratio;
+        panY = cy - (cy - panY) * ratio;
+        scale = next;
+        applyZoomPan();
+      }
+
+      // =======================================================================
+      // 7. PSEUDOCODICE & ESPORTAZIONE (.FPRG, SVG, PNG)
+      // =======================================================================
+      function buildPseudocode(nodes, indent) {
+        const pad = '  '.repeat(indent || 0);
+        const lines = [];
+        (nodes || []).forEach(function (n) {
+          if (n.type === 'declare') lines.push(pad + 'Declare ' + n.name + ' As ' + (n.varType || 'Integer'));
+          else if (n.type === 'input') lines.push(pad + 'Input ' + n.variable);
+          else if (n.type === 'output') lines.push(pad + 'Output ' + n.expression);
+          else if (n.type === 'assign') lines.push(pad + 'Assign ' + n.variable + ' = ' + n.expression);
+          else if (n.type === 'comment') lines.push(pad + '// ' + (n.text || ''));
+          else if (n.type === 'if') {
+            lines.push(pad + 'If ' + n.condition + ' Then');
+            if (n.trueBranch && n.trueBranch.length) lines.push(buildPseudocode(n.trueBranch, (indent || 0) + 1));
+            if (n.falseBranch && n.falseBranch.length) {
+              lines.push(pad + 'Else');
+              lines.push(buildPseudocode(n.falseBranch, (indent || 0) + 1));
+            }
+            lines.push(pad + 'End If');
+          } else if (n.type === 'while') {
+            lines.push(pad + 'While ' + n.condition + ' Do');
+            lines.push(buildPseudocode(n.body, (indent || 0) + 1));
+            lines.push(pad + 'End While');
+          } else if (n.type === 'for') {
+            lines.push(pad + 'For ' + n.variable + ' = ' + n.start + ' To ' + n.end + (n.step && n.step !== '1' ? ' Step ' + n.step : ''));
+            lines.push(buildPseudocode(n.body, (indent || 0) + 1));
+            lines.push(pad + 'End For');
+          } else if (n.type === 'do') {
+            lines.push(pad + 'Do');
+            lines.push(buildPseudocode(n.body, (indent || 0) + 1));
+            lines.push(pad + 'Loop While ' + n.condition);
+          }
+        });
+        return lines.join('\n');
+      }
+
+      function astToFPRG(nodes, ind) {
+        const i = ind || '            ';
+        return (nodes || []).map(function (n) {
+          if (n.type === 'declare') return i + '<declare name="' + escapeXML(n.name) + '" type="' + escapeXML(n.varType || 'Integer') + '" array="' + (n.isArray ? 'True' : 'False') + '" size="' + escapeXML(n.isArray ? (n.arraySize || '10') : '') + '"/>';
+          if (n.type === 'input') return i + '<input variable="' + escapeXML(n.variable) + '"/>';
+          if (n.type === 'output') return i + '<output expression="' + escapeXML(n.expression) + '" newline="True"/>';
+          if (n.type === 'assign') return i + '<assign variable="' + escapeXML(n.variable) + '" expression="' + escapeXML(n.expression) + '"/>';
+          if (n.type === 'comment') return i + '<comment text="' + escapeXML(n.text || '') + '"/>';
+          if (n.type === 'if') {
+            return i + '<if expression="' + escapeXML(n.condition) + '">\n' +
+              i + '    <then>\n' + astToFPRG(n.trueBranch, i + '        ') + '\n' + i + '    </then>\n' +
+              i + '    <else>\n' + astToFPRG(n.falseBranch, i + '        ') + '\n' + i + '    </else>\n' +
+              i + '</if>';
+          }
+          if (n.type === 'while') return i + '<while expression="' + escapeXML(n.condition) + '">\n' + astToFPRG(n.body, i + '    ') + '\n' + i + '</while>';
+          if (n.type === 'do') return i + '<do expression="' + escapeXML(n.condition) + '">\n' + astToFPRG(n.body, i + '    ') + '\n' + i + '</do>';
+          if (n.type === 'for') return i + '<for variable="' + escapeXML(n.variable) + '" start="' + escapeXML(n.start) + '" end="' + escapeXML(n.end) + '" direction="' + (n.direction === 'dec' ? 'dec' : 'inc') + '" step="' + escapeXML(n.step || '1') + '">\n' + astToFPRG(n.body, i + '    ') + '\n' + i + '</for>';
+          return '';
+        }).filter(Boolean).join('\n');
+      }
+
+      function buildStandaloneSVG() {
+        const pal = getDiagramPalette(currentDiagramTheme);
+        const w = Math.ceil(lastBounds.width), h = Math.ceil(lastBounds.height);
+        const defs = document.querySelector('#studioSvg defs').outerHTML;
+        const inner = document.getElementById('studioPanZoomGroup').innerHTML;
+        return '<?xml version="1.0" encoding="UTF-8"?>\n' +
+          '<svg xmlns="http://www.w3.org/2000/svg" width="' + w + '" height="' + h + '" viewBox="0 0 ' + w + ' ' + h + '" style="background:' + pal.bg + ';font-family:Segoe UI,Tahoma,sans-serif;">\n' +
+          defs + '\n<g>' + inner + '</g>\n</svg>';
+      }
+
+      function downloadBlob(blob, filename) {
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+      }
+
+      function loadStudioAST(ast, sourceLabel) {
+        assignNodeIds(ast.body || [], 'n');
+        currentAST = ast;
+        resetSimulation();
+        renderStudioFlowchart(ast, true);
+
+        currentPseudoText = 'Main\n' + buildPseudocode(ast.body, 1) + '\nEnd';
+        document.getElementById('genPseudoCode').textContent = currentPseudoText;
+        document.getElementById('genSummaryText').innerHTML = '<strong>' + escapeHTML(ast.title || 'Flowchart') + '</strong> — generato con ' + escapeHTML(sourceLabel) + '.';
+
+        document.getElementById('copyPseudoBtn').disabled = false;
+        document.getElementById('btnExportFprg').disabled = false;
+        document.getElementById('btnExportSvg').disabled = false;
+        document.getElementById('btnExportPng').disabled = false;
+      }
+
+      // =======================================================================
+      // 8. SIMULATORE INTERATTIVO (RUN / STEP / STOP + VARIABLE WATCH + CONSOLE)
+      // =======================================================================
+      function highlightNode(nodeId) {
+        document.querySelectorAll('.sim-active-node').forEach(function (el) { el.classList.remove('sim-active-node'); });
+        if (!nodeId) return;
+        const el = document.querySelector('[data-node-id="' + nodeId + '"]');
+        if (el) el.classList.add('sim-active-node');
+      }
+
+      function renderWatch() {
+        const tbody = document.getElementById('watchTableBody');
+        const keys = Object.keys(simTypes);
+        if (!keys.length) {
+          tbody.innerHTML = '<tr><td colspan="3" style="text-align:center; color:var(--text-dim); font-family:\'Segoe UI\',sans-serif;">Nessuna variabile attiva</td></tr>';
+          return;
+        }
+        tbody.innerHTML = keys.map(function (k) {
+          const val = simEnv[k] === undefined ? '—' : String(simEnv[k]);
+          return '<tr><td>' + escapeHTML(k) + '</td><td><span class="watch-type-pill">' + escapeHTML(simTypes[k]) + '</span></td><td>' + escapeHTML(val) + '</td></tr>';
+        }).join('');
+      }
+
+      function addConsoleMsg(text, kind) {
+        const box = document.getElementById('simConsole');
+        const div = document.createElement('div');
+        div.className = kind === 'out' ? 'console-bubble-out' : kind === 'in' ? 'console-bubble-in' : kind === 'err' ? 'console-err' : 'console-sys';
+        div.textContent = text;
+        box.appendChild(div);
+        box.scrollTop = box.scrollHeight;
+      }
+
+      function resetSimulation() {
+        if (simAbortController) simAbortController.abort();
+        simStepMode = false;
+        simStepResolver = null;
+        simInputResolver = null;
+        simEnv = {};
+        simTypes = {};
+        simSteps = 0;
+        highlightNode(null);
+        document.getElementById('btnSimNext').classList.remove('visible');
+        document.getElementById('simInputForm').classList.remove('visible');
+        document.getElementById('simConsole').innerHTML = '<div class="console-sys">Premi &#9654; Run o |&#9654; Step per eseguire il flowchart.</div>';
+        renderWatch();
+      }
+
+      function waitStep(signal) {
+        if (!simStepMode) {
+          return new Promise(function (resolve, reject) {
+            const t = setTimeout(resolve, 200);
+            signal.addEventListener('abort', function () { clearTimeout(t); reject(new Error('ABORTED')); }, { once: true });
+          });
+        }
+        return new Promise(function (resolve, reject) {
+          const nextBtn = document.getElementById('btnSimNext');
+          nextBtn.classList.add('visible');
+          const onAbort = function () { nextBtn.classList.remove('visible'); reject(new Error('ABORTED')); };
+          signal.addEventListener('abort', onAbort, { once: true });
+          simStepResolver = function () {
+            signal.removeEventListener('abort', onAbort);
+            nextBtn.classList.remove('visible');
+            resolve();
+          };
+        });
+      }
+
+      function waitInput(varName, signal) {
+        return new Promise(function (resolve, reject) {
+          const form = document.getElementById('simInputForm');
+          const field = document.getElementById('simInputField');
+          form.classList.add('visible');
+          field.value = '';
+          field.placeholder = 'Inserisci "' + varName + '" (' + (simTypes[varName] || 'Valore') + ')...';
+          field.focus();
+
+          const onAbort = function () { form.classList.remove('visible'); reject(new Error('ABORTED')); };
+          signal.addEventListener('abort', onAbort, { once: true });
+
+          simInputResolver = function (val) {
+            signal.removeEventListener('abort', onAbort);
+            form.classList.remove('visible');
+            resolve(val);
+          };
+        });
+      }
+
+      function translateExpr(expr) {
+        const s = String(expr == null ? '' : expr).trim();
+        let out = '', inStr = false;
+        for (let i = 0; i < s.length; i++) {
+          const ch = s[i];
+          if (ch === '"') { inStr = !inStr; out += ch; }
+          else if (!inStr) {
+            if (ch === '&' && s[i + 1] !== '&' && s[i - 1] !== '&') out += ' + "" + ';
+            else if (ch === '^') out += ' ** ';
+            else out += ch;
+          } else { out += ch; }
+        }
+        return out
+          .replace(/\bAnd\b/gi, '&&').replace(/\bOr\b/gi, '||').replace(/\bNot\b/gi, '!')
+          .replace(/\bMod\b/gi, '%').replace(/\bTrue\b/g, 'true').replace(/\bFalse\b/g, 'false');
+      }
+
+      function evalExpr(expr) {
+        const js = translateExpr(expr);
+        const builtins = {
+          Pi: Math.PI, Abs: Math.abs, Int: function (x) { return Math.trunc(Number(x)); },
+          Sqrt: Math.sqrt, Len: function (s) { return String(s).length; },
+          Random: function (n) { return Math.floor(Math.random() * Number(n)); },
+          ToInteger: function (x) { return parseInt(x, 10); },
+          ToReal: function (x) { return parseFloat(x); },
+          ToString: function (x) { return String(x); },
+          ToFixed: function (r, d) { return Number(r).toFixed(Number(d)); }
+        };
+        const names = Object.keys(builtins).concat(Object.keys(simEnv));
+        const vals = Object.keys(builtins).map(function (k) { return builtins[k]; })
+          .concat(Object.keys(simEnv).map(function (k) { return simEnv[k]; }));
+        return (new Function(names.join(','), '"use strict"; return (' + js + ');')).apply(null, vals);
+      }
+
+      function coerceVal(raw, type) {
+        if (type === 'Integer') {
+          const n = parseInt(raw, 10);
+          if (isNaN(n)) throw new Error('Valore non valido per Integer: "' + raw + '"');
+          return n;
+        }
+        if (type === 'Real') {
+          const n = parseFloat(String(raw).replace(',', '.'));
+          if (isNaN(n)) throw new Error('Valore non valido per Real: "' + raw + '"');
+          return n;
+        }
+        if (type === 'Boolean') {
+          if (typeof raw === 'boolean') return raw;
+          const low = String(raw).trim().toLowerCase();
+          return low === 'true' || low === '1' || low === 'vero';
+        }
+        return String(raw);
+      }
+
+      async function execBlock(nodes, signal) {
+        for (let i = 0; i < (nodes || []).length; i++) {
+          const node = nodes[i];
+          if (signal.aborted) throw new Error('ABORTED');
+          if (++simSteps > MAX_SIM_STEPS) throw new Error('Limite di sicurezza raggiunto (' + MAX_SIM_STEPS + ' passi).');
+
+          highlightNode(node._id);
+          await waitStep(signal);
+
+          if (node.type === 'declare') {
+            simTypes[node.name] = node.varType || 'Integer';
+            simEnv[node.name] = undefined;
+            renderWatch();
+          } else if (node.type === 'output') {
+            addConsoleMsg(String(evalExpr(node.expression)), 'out');
+          } else if (node.type === 'input') {
+            const raw = await waitInput(node.variable, signal);
+            simEnv[node.variable] = coerceVal(raw, simTypes[node.variable] || 'String');
+            renderWatch();
+          } else if (node.type === 'assign') {
+            const val = evalExpr(node.expression);
+            simEnv[node.variable] = simTypes[node.variable] ? coerceVal(val, simTypes[node.variable]) : val;
+            renderWatch();
+          } else if (node.type === 'if') {
+            if (Boolean(evalExpr(node.condition))) await execBlock(node.trueBranch, signal);
+            else await execBlock(node.falseBranch, signal);
+          } else if (node.type === 'while') {
+            while (Boolean(evalExpr(node.condition))) {
+              await execBlock(node.body, signal);
+            }
+          } else if (node.type === 'do') {
+            do {
+              await execBlock(node.body, signal);
+            } while (Boolean(evalExpr(node.condition)));
+          } else if (node.type === 'for') {
+            const s = Number(evalExpr(node.start)), e = Number(evalExpr(node.end));
+            const st = Math.abs(Number(evalExpr(node.step || '1'))) || 1;
+            const dec = node.direction === 'dec';
+            simEnv[node.variable] = s;
+            renderWatch();
+            while (dec ? simEnv[node.variable] >= e : simEnv[node.variable] <= e) {
+              await execBlock(node.body, signal);
+              simEnv[node.variable] = dec ? simEnv[node.variable] - st : simEnv[node.variable] + st;
+              renderWatch();
+            }
+          }
+        }
+      }
+
+      async function startSim(stepMode) {
+        if (!currentAST) return;
+        if (simAbortController) simAbortController.abort();
+        simAbortController = new AbortController();
+        simStepMode = Boolean(stepMode);
+        simStepResolver = null;
+        simEnv = {};
+        simTypes = {};
+        simSteps = 0;
+
+        document.getElementById('simConsole').innerHTML = '';
+        addConsoleMsg(simStepMode ? '— Avvio Step (premi Avanti) —' : '— Avvio Run (Main) —', 'sys');
+        renderWatch();
+
+        try {
+          await execBlock(currentAST.body, simAbortController.signal);
+          highlightNode(null);
+          addConsoleMsg('— Fine esecuzione (End) —', 'sys');
+        } catch (err) {
+          highlightNode(null);
+          if (err.message !== 'ABORTED') addConsoleMsg('Errore: ' + err.message, 'err');
+        } finally {
+          document.getElementById('btnSimNext').classList.remove('visible');
+        }
+      }
+
+      // =======================================================================
+      // 9. INIZIALIZZAZIONE DOMCONTENTLOADED (ZERO HANDLER INLINE)
+      // =======================================================================
+      document.addEventListener('DOMContentLoaded', function () {
+        const groupsRoot = document.getElementById('groupsRoot');
+        const searchInput = document.getElementById('searchInput');
+        const navButtons = document.querySelectorAll('.nav-item');
+        const emptyState = document.getElementById('emptyState');
+
+        // Costruzione 15 card originali
+        function buildGuideUI() {
+          groupsRoot.innerHTML = '';
+          groupsMeta.forEach(function (group) {
+            const section = document.createElement('section');
+            section.className = 'group-block';
+            section.dataset.category = group.key;
+            section.innerHTML =
+              '<div class="group-bar">' +
+                '<h2>' + group.title + '</h2>' +
+                '<span class="group-line"></span>' +
+                '<span class="group-sub">' + group.sub + '</span>' +
+              '</div>' +
+              '<div class="cards-grid"></div>';
+
+            const grid = section.querySelector('.cards-grid');
+            itemsData.filter(function (it) { return it.category === group.key; }).forEach(function (item) {
+              const btn = document.createElement('button');
+              btn.type = 'button';
+              btn.className = 'tool-btn';
+              btn.dataset.theme = item.theme;
+              btn.dataset.search = (item.title + ' ' + item.subcategory + ' ' + item.shortDesc).toLowerCase();
+              btn.innerHTML =
+                '<div class="tool-header">' +
+                  '<div>' + item.svg + '</div>' +
+                  '<span class="tool-tag">' + item.subcategory + '</span>' +
+                '</div>' +
+                '<div class="tool-title">' + item.title + '</div>' +
+                '<p class="tool-preview">' + item.shortDesc + '</p>' +
+                '<span class="tool-action">Apri scheda dettagliata &rarr;</span>';
+              btn.addEventListener('click', function () { openDialog(item); });
+              grid.appendChild(btn);
+            });
+            groupsRoot.appendChild(section);
+          });
+        }
+
+        function applyFilters() {
+          let visibleCount = 0;
+          document.querySelectorAll('.group-block').forEach(function (section) {
+            const matchesCat = activeCategory === 'all' || section.dataset.category === activeCategory;
+            if (!matchesCat) { section.classList.add('hidden'); return; }
+            let secCount = 0;
+            section.querySelectorAll('.tool-btn').forEach(function (card) {
+              if (!searchTerm || card.dataset.search.includes(searchTerm)) {
+                card.classList.remove('hidden-by-search');
+                secCount++;
+                visibleCount++;
+              } else {
+                card.classList.add('hidden-by-search');
+              }
+            });
+            section.classList.toggle('hidden', secCount === 0);
+          });
+          emptyState.classList.toggle('visible', visibleCount === 0);
+        }
+
+        navButtons.forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            navButtons.forEach(function (b) { b.classList.remove('active'); });
+            btn.classList.add('active');
+            activeCategory = btn.dataset.category;
+            applyFilters();
+          });
+        });
+
+        searchInput.addEventListener('input', function (e) {
+          searchTerm = e.target.value.trim().toLowerCase();
+          applyFilters();
+        });
+
+        // Tema Chiaro / Scuro con localStorage
+        const themeToggleBtn = document.getElementById('themeToggleBtn');
+        const themeToggleText = document.getElementById('themeToggleText');
+        const themeToggleIcon = document.getElementById('themeToggleIcon');
+        const sunMarkup = '<circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>';
+        const moonMarkup = '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>';
+
+        function setThemeMode(mode) {
+          if (mode === 'light') {
+            document.documentElement.setAttribute('data-theme-mode', 'light');
+            themeToggleText.textContent = 'Modalità Scura';
+            themeToggleIcon.innerHTML = moonMarkup;
           } else {
-            card.classList.add("hidden-by-search");
+            document.documentElement.removeAttribute('data-theme-mode');
+            themeToggleText.textContent = 'Modalità Chiara';
+            themeToggleIcon.innerHTML = sunMarkup;
+          }
+          try { localStorage.setItem('flowgorithm_theme_mode', mode); } catch (e) {}
+          if (currentAST && currentDiagramTheme === 'chromagram') renderStudioFlowchart(currentAST, false);
+        }
+
+        themeToggleBtn.addEventListener('click', function () {
+          const isLight = document.documentElement.getAttribute('data-theme-mode') === 'light';
+          setThemeMode(isLight ? 'dark' : 'light');
+        });
+        try {
+          if (localStorage.getItem('flowgorithm_theme_mode') === 'light') setThemeMode('light');
+        } catch (e) {}
+
+        // Modale Dettaglio 15 Schede
+        const dialogOverlay = document.getElementById('dialogOverlay');
+        const dialogOkBtn = document.getElementById('dialogOkBtn');
+
+        function openDialog(item) {
+          lastTrigger = document.activeElement;
+          document.getElementById('dialogHeaderLabel').textContent = 'Flowgorithm Chromagram — ' + item.title;
+          document.getElementById('dialogShape').innerHTML = item.svg;
+          document.getElementById('dialogSubcat').textContent = item.subcategory;
+          document.getElementById('dialogShortNote').textContent = item.shortDesc;
+          document.getElementById('dialogTitle').textContent = item.title;
+          document.getElementById('dialogDetail').textContent = item.detail;
+          const ul = document.getElementById('dialogPoints');
+          ul.innerHTML = '';
+          item.points.forEach(function (pt) {
+            const li = document.createElement('li');
+            li.textContent = pt;
+            ul.appendChild(li);
+          });
+          document.getElementById('dialogExample').textContent = item.example;
+          dialogOverlay.classList.add('open');
+          dialogOkBtn.focus();
+        }
+
+        function closeDialog() {
+          dialogOverlay.classList.remove('open');
+          if (lastTrigger) lastTrigger.focus();
+        }
+
+        document.getElementById('dialogCloseX').addEventListener('click', closeDialog);
+        dialogOkBtn.addEventListener('click', closeDialog);
+        dialogOverlay.addEventListener('click', function (e) { if (e.target === dialogOverlay) closeDialog(); });
+
+        // Modale Studio AI Generatore
+        const generatorOverlay = document.getElementById('generatorOverlay');
+        const problemInput = document.getElementById('problemInput');
+
+        function openGenerator() {
+          lastGenTrigger = document.activeElement;
+          generatorOverlay.classList.add('open');
+          if (!currentAST) {
+            problemInput.value = 'Qual è il maggiore di due numeri?';
+            loadStudioAST(parseProblemLocalNLP(problemInput.value), 'Motore Locale');
+          } else {
+            resetZoomPan();
+          }
+          problemInput.focus();
+        }
+
+        function closeGenerator() {
+          resetSimulation();
+          generatorOverlay.classList.remove('open');
+          if (lastGenTrigger) lastGenTrigger.focus();
+        }
+
+        document.getElementById('openGeneratorBtn').addEventListener('click', openGenerator);
+        document.getElementById('generatorCloseX').addEventListener('click', closeGenerator);
+        document.getElementById('generatorOkBtn').addEventListener('click', closeGenerator);
+        generatorOverlay.addEventListener('click', function (e) { if (e.target === generatorOverlay) closeGenerator(); });
+
+        document.addEventListener('keydown', function (e) {
+          if (e.key === 'Escape') {
+            if (generatorOverlay.classList.contains('open')) closeGenerator();
+            else if (dialogOverlay.classList.contains('open')) closeDialog();
           }
         });
 
-        if (sectionVisibleCards === 0) {
-          section.classList.add("hidden");
-        } else {
-          section.classList.remove("hidden");
-        }
+        // Generazione, Pulizia, Chip esempi, Tema diagramma
+        document.getElementById('generateFlowBtn').addEventListener('click', generateFlowchartHybrid);
+        problemInput.addEventListener('keydown', function (e) {
+          if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
+            e.preventDefault();
+            generateFlowchartHybrid();
+          }
+        });
+
+        document.getElementById('clearFlowBtn').addEventListener('click', function () {
+          problemInput.value = '';
+          currentAST = null;
+          currentPseudoText = '';
+          resetSimulation();
+          document.getElementById('studioPanZoomGroup').innerHTML = '';
+          document.getElementById('genPseudoCode').textContent = '// Genera un diagramma per visualizzare lo pseudocodice...';
+          document.getElementById('genSummaryText').textContent = 'Pronto. Inserisci un problema o scegli un esempio rapido.';
+          document.getElementById('copyPseudoBtn').disabled = true;
+          document.getElementById('btnExportFprg').disabled = true;
+          document.getElementById('btnExportSvg').disabled = true;
+          document.getElementById('btnExportPng').disabled = true;
+          problemInput.focus();
+        });
+
+        document.querySelectorAll('.gen-chip').forEach(function (chip) {
+          chip.addEventListener('click', function () {
+            problemInput.value = chip.dataset.example;
+            generateFlowchartHybrid();
+          });
+        });
+
+        document.getElementById('diagramThemeSelect').addEventListener('change', function (e) {
+          currentDiagramTheme = e.target.value;
+          if (currentAST) renderStudioFlowchart(currentAST, false);
+        });
+
+        // 3 Tab Laterali
+        document.querySelectorAll('.side-tab-btn').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            document.querySelectorAll('.side-tab-btn').forEach(function (b) { b.classList.remove('active'); });
+            document.querySelectorAll('.side-tab-pane').forEach(function (p) { p.classList.remove('active'); });
+            btn.classList.add('active');
+            document.getElementById('pane-' + btn.dataset.sidetab).classList.add('active');
+          });
+        });
+
+        // Simulatore controls
+        document.getElementById('btnSimRun').addEventListener('click', function () { startSim(false); });
+        document.getElementById('btnSimStep').addEventListener('click', function () { startSim(true); });
+        document.getElementById('btnSimNext').addEventListener('click', function () {
+          if (simStepResolver) { const r = simStepResolver; simStepResolver = null; r(); }
+        });
+        document.getElementById('btnSimStop').addEventListener('click', resetSimulation);
+        document.getElementById('simInputForm').addEventListener('submit', function (e) {
+          e.preventDefault();
+          if (!simInputResolver) return;
+          const val = document.getElementById('simInputField').value;
+          const r = simInputResolver;
+          simInputResolver = null;
+          addConsoleMsg(val, 'in');
+          r(val);
+        });
+
+        // Copia Pseudocodice
+        document.getElementById('copyPseudoBtn').addEventListener('click', function () {
+          if (!currentPseudoText) return;
+          const ta = document.createElement('textarea');
+          ta.value = currentPseudoText;
+          document.body.appendChild(ta);
+          ta.select();
+          try { document.execCommand('copy'); } catch (e) {}
+          ta.remove();
+          const btn = document.getElementById('copyPseudoBtn');
+          btn.textContent = 'Copiato!';
+          setTimeout(function () { btn.textContent = 'Copia testo'; }, 1500);
+        });
+
+        // Esporta .fprg, SVG, PNG
+        document.getElementById('btnExportFprg').addEventListener('click', function () {
+          if (!currentAST) return;
+          const xml = '<?xml version="1.0"?>\n<flowgorithm fileversion="4.2">\n    <attributes>\n' +
+            '        <attribute name="name" value="' + escapeXML(currentAST.title || 'Main') + '"/>\n' +
+            '        <attribute name="authors" value="Flowgorithm Chromagram Studio AI"/>\n' +
+            '        <attribute name="saved" value="' + escapeXML(new Date().toISOString()) + '"/>\n' +
+            '    </attributes>\n    <function name="Main" type="None" variable="">\n        <parameters/>\n        <body>\n' +
+            astToFPRG(currentAST.body, '            ') + '\n        </body>\n    </function>\n</flowgorithm>';
+          downloadBlob(new Blob([xml], { type: 'application/xml;charset=utf-8' }), sanitizeFilename(currentAST.title) + '.fprg');
+        });
+
+        document.getElementById('btnExportSvg').addEventListener('click', function () {
+          if (!currentAST) return;
+          downloadBlob(new Blob([buildStandaloneSVG()], { type: 'image/svg+xml;charset=utf-8' }), sanitizeFilename(currentAST.title) + '.svg');
+        });
+
+        document.getElementById('btnExportPng').addEventListener('click', function () {
+          if (!currentAST) return;
+          const pal = getDiagramPalette(currentDiagramTheme);
+          const w = Math.ceil(lastBounds.width), h = Math.ceil(lastBounds.height);
+          const svgBlob = new Blob([buildStandaloneSVG()], { type: 'image/svg+xml;charset=utf-8' });
+          const url = URL.createObjectURL(svgBlob);
+          const img = new Image();
+          img.onload = function () {
+            const c = document.createElement('canvas');
+            c.width = w * 2; c.height = h * 2;
+            const ctx = c.getContext('2d');
+            ctx.fillStyle = pal.bg;
+            ctx.fillRect(0, 0, c.width, c.height);
+            ctx.scale(2, 2);
+            ctx.drawImage(img, 0, 0);
+            URL.revokeObjectURL(url);
+            c.toBlob(function (b) { downloadBlob(b, sanitizeFilename(currentAST.title) + '.png'); }, 'image/png');
+          };
+          img.src = url;
+        });
+
+        // Zoom & Pan Canvas
+        document.getElementById('btnZoomIn').addEventListener('click', function () { zoomBy(1.15); });
+        document.getElementById('btnZoomOut').addEventListener('click', function () { zoomBy(0.87); });
+        document.getElementById('btnZoomReset').addEventListener('click', resetZoomPan);
+
+        const vp = document.getElementById('studioViewport');
+        vp.addEventListener('mousedown', function (e) {
+          isDragging = true;
+          dragStartX = e.clientX - panX;
+          dragStartY = e.clientY - panY;
+          vp.classList.add('grabbing');
+        });
+        window.addEventListener('mousemove', function (e) {
+          if (!isDragging) return;
+          panX = e.clientX - dragStartX;
+          panY = e.clientY - dragStartY;
+          applyZoomPan();
+        });
+        window.addEventListener('mouseup', function () {
+          if (!isDragging) return;
+          isDragging = false;
+          vp.classList.remove('grabbing');
+        });
+        vp.addEventListener('wheel', function (e) {
+          e.preventDefault();
+          zoomBy(e.deltaY < 0 ? 1.1 : 0.91);
+        }, { passive: false });
+
+        buildGuideUI();
       });
-
-      emptyState.classList.toggle("visible", visibleCardsCount === 0);
-    }
-
-    navButtons.forEach(btn => {
-      btn.addEventListener("click", () => {
-        navButtons.forEach(b => b.classList.remove("active"));
-        btn.classList.add("active");
-        activeCategory = btn.dataset.category;
-        applyFilters();
-      });
-    });
-
-    searchInput.addEventListener("input", (e) => {
-      searchTerm = e.target.value.trim().toLowerCase();
-      applyFilters();
-    });
-
-    // Gestione Finestra Modale
-    const dialogOverlay = document.getElementById("dialogOverlay");
-    const dialogHeaderLabel = document.getElementById("dialogHeaderLabel");
-    const dialogShape = document.getElementById("dialogShape");
-    const dialogSubcat = document.getElementById("dialogSubcat");
-    const dialogShortNote = document.getElementById("dialogShortNote");
-    const dialogTitle = document.getElementById("dialogTitle");
-    const dialogDetail = document.getElementById("dialogDetail");
-    const dialogPoints = document.getElementById("dialogPoints");
-    const dialogExample = document.getElementById("dialogExample");
-    const dialogCloseX = document.getElementById("dialogCloseX");
-    const dialogOkBtn = document.getElementById("dialogOkBtn");
-
-    let lastTrigger = null;
-
-    function openDialog(item) {
-      lastTrigger = document.activeElement;
-
-      dialogHeaderLabel.textContent = `Flowgorithm Chromagram — ${item.title}`;
-      dialogShape.innerHTML = item.svg;
-      dialogSubcat.textContent = item.subcategory;
-      dialogShortNote.textContent = item.shortDesc;
-      dialogTitle.textContent = item.title;
-      dialogDetail.textContent = item.detail;
-
-      dialogPoints.innerHTML = "";
-      item.points.forEach(pt => {
-        const li = document.createElement("li");
-        li.textContent = pt;
-        modalPoints = dialogPoints;
-        dialogPoints.appendChild(li);
-      });
-
-      dialogExample.textContent = item.example;
-
-      dialogOverlay.classList.add("open");
-      dialogOkBtn.focus();
-    }
-
-    function closeDialog() {
-      dialogOverlay.classList.remove("open");
-      if (lastTrigger) lastTrigger.focus();
-    }
-
-    dialogCloseX.addEventListener("click", closeDialog);
-    dialogOkBtn.addEventListener("click", closeDialog);
-
-    dialogOverlay.addEventListener("click", (e) => {
-      if (e.target === dialogOverlay) closeDialog();
-    });
-
-    document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape" && dialogOverlay.classList.contains("open")) {
-        closeDialog();
-      }
-    });
-
-    buildUI();
+    })();
   </script>
 </body>
 </html>
